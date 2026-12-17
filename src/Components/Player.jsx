@@ -12,6 +12,8 @@ import {
   Minimize,
   FolderOpen,
   Film,
+  ShieldCheck,
+  ShieldOff,
 } from "lucide-react";
 import Select from "./Select";
 import media from "../media";
@@ -283,8 +285,11 @@ export default function Player({
   children,
   reload = 0,
   onHostChange,
+  defer = false,
+  preview,
 }) {
   const [choice, setChoice] = useState("");
+  const [started, setStarted] = useState(!defer);
   const host = choice || (servers.frameXTV ? "frameXTV" : "VidSrc.tw");
   return (
     <div className="screenDF">
@@ -295,7 +300,9 @@ export default function Player({
             ...(servers.frameXTV ? ["frameXTV"] : []),
             "VidSrc.tw",
             "DelFilms",
-            ...Object.keys(servers).filter((name) => name !== "VidSrc.tw"),
+            ...Object.keys(servers).filter(
+              (name) => name !== "VidSrc.tw" && name !== "frameXTV",
+            ),
           ]}
           value={host}
           onChange={(value) => {
@@ -305,24 +312,84 @@ export default function Player({
         />
         {children}
       </div>
-      {host === "frameXTV" ? (
-        <iframe key={servers.frameXTV} title="frameXTV" src={servers.frameXTV}
-          allowFullScreen allow="autoplay; encrypted-media; picture-in-picture"
-          referrerPolicy="strict-origin-when-cross-origin" />
-      ) : host === "DelFilms" ? (
+      {host === "DelFilms" ? (
         <OwnSource key={mediaKey} mediaKey={mediaKey} />
+      ) : !started ? (
+        <button
+          className="episodePreview"
+          type="button"
+          onClick={() => setStarted(true)}
+        >
+          {preview && (
+            <img
+              src={"https://image.tmdb.org/t/p/w780" + preview}
+              alt=""
+              loading="lazy"
+            />
+          )}
+          <span>
+            <Play size={17} fill="currentColor" /> Cargar episodio
+          </span>
+        </button>
       ) : (
         <EmbedFrame
-          key={servers[host] + ":" + reload}
+          key={servers[host]}
           host={host}
           src={servers[host]}
+          reload={reload}
         />
       )}
     </div>
   );
 }
 
-function EmbedFrame({ host, src }) {
+function EmbedFrame({ host, src, reload }) {
+  const [protectedMode, setProtectedMode] = useState(true);
+  // VidSrc.tw rechaza cualquier sandbox. Nunca quitarlo automáticamente.
+  if (protectedMode && host === "VidSrc.tw") {
+    return (
+      <div className="embedWarning">
+        <strong>VidSrc.tw requiere desactivar el bloqueo</strong>
+        <p>
+          Prueba otro servidor o permite que este abra ventanas y redirija la
+          página.
+        </p>
+        <button type="button" onClick={() => setProtectedMode(false)}>
+          Cargar sin bloqueo
+        </button>
+      </div>
+    );
+  }
+  return (
+    <div className="externalPlayer">
+      <PlayerFrame
+        key={reload + ":" + protectedMode}
+        host={host}
+        src={src}
+        protectedMode={protectedMode}
+      />
+      <div className="embedProtection">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={protectedMode}
+          onClick={() => setProtectedMode(!protectedMode)}
+        >
+          {protectedMode ? <ShieldCheck size={16} /> : <ShieldOff size={16} />}
+          Bloquear ventanas emergentes
+          <span aria-hidden="true" />
+        </button>
+        <small>
+          {protectedMode
+            ? "Si no carga, prueba otro servidor."
+            : "Este servidor puede abrir pestañas y redirigir la página."}
+        </small>
+      </div>
+    </div>
+  );
+}
+
+function PlayerFrame({ host, src, protectedMode }) {
   const [waiting, setWaiting] = useState(true);
   useEffect(() => {
     if (!waiting) return;
@@ -331,10 +398,14 @@ function EmbedFrame({ host, src }) {
   }, [waiting]);
   return (
     <div className="embedStage">
-      {" "}
       <iframe
         onLoad={() => setWaiting(false)}
         title={host}
+        sandbox={
+          protectedMode
+            ? "allow-scripts allow-same-origin allow-presentation"
+            : undefined
+        }
         src={src}
         allowFullScreen
         allow="autoplay; picture-in-picture; encrypted-media"

@@ -63,7 +63,12 @@ function Episodes({ show, direct }) {
   return (
     <section id="episodios">
       <h2>Episodios</h2>
-      <Player mediaKey={"tv/" + path} servers={servers}>
+      <Player
+        mediaKey={"tv/" + path}
+        servers={servers}
+        preview={show.backdrop_path}
+        defer={!direct && location.hash !== "#episodios"}
+      >
         <Select
           ariaLabel="Temporada"
           value={number}

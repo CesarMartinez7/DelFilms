@@ -19,13 +19,14 @@ export default function MovieHook() {
   const [data, setData] = useState(null);
   const [movieFavorite, setMovieFavorite] = useState([]);
   useEffect(() => {
+    if (!API_TOKEN) return;
     setIsLoading(true)
     fetch(URL, opciones)
-      .then((res) => res.json())
+      .then((res) => res.ok ? res.json() : null)
       .then((json) => {
         setData(json);
         setIsLoading(false)
-      });
+      }).catch(() => { setData(null); setIsLoading(false); });
   }, [id, URL]);
   const handleAddToFavorites = () => {
     if (data?.id) {

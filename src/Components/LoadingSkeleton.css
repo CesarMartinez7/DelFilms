@@ -1,0 +1,195 @@
+.ghost {
+  display: block;
+  background:
+    linear-gradient(105deg, #ffffff09 32%, #ffffff17 47%, #ffffff09 62%) 100%
+      0/260% 100%,
+    #101011;
+  border-radius: 6px;
+  animation: dfLight 2s ease-in-out infinite;
+}
+@keyframes dfLight {
+  to {
+    background-position: -60% 0;
+  }
+}
+.ghostLines {
+  display: grid;
+  gap: 11px;
+  margin: 18px 0;
+}
+.ghostLines i {
+  height: 12px;
+}
+.ghostLines i:last-child {
+  width: 62%;
+}
+.ghostLines i:nth-last-child(2) {
+  width: 92%;
+}
+.ghostTitle,
+.ghostYear {
+  width: 75%;
+  height: 14px;
+  margin-top: 14px;
+}
+.ghostYear {
+  width: 44%;
+  height: 10px;
+  margin-top: 9px;
+}
+.ghostHeading {
+  height: 25px;
+  width: min(62%, 235px);
+  margin: 22px 0;
+}
+.ghostButton {
+  width: min(65%, 195px);
+  height: 45px;
+  border-radius: 15px;
+  margin-top: 26px;
+}
+.ghostLogo {
+  height: clamp(66px, 8vw, 125px);
+  width: 72%;
+  border-radius: 14px;
+}
+.ghostPoster {
+  aspect-ratio: 2/3;
+  width: 100%;
+  border-radius: 18px;
+}
+.waitFeature {
+  background: radial-gradient(ellipse at 75% 22%, #211a1a, transparent 52%);
+}
+.waitHero {
+  min-height: clamp(585px, 47vw, 790px);
+  display: flex;
+  align-items: center;
+  padding: 116px 0 64px;
+}
+.waitHero > div {
+  width: min(48%, 655px);
+}
+.waitScreen {
+  width: min(94%, 1750px);
+  margin: 0 auto;
+  min-height: 85vh;
+}
+.waitScreen > .ghostHeading {
+  margin: 28px 0 27px;
+}
+.waitLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(295px, 24vw, 390px);
+  gap: clamp(20px, 2vw, 40px);
+  align-items: start;
+}
+.panelWait {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #111;
+}
+.panelWait .watchArt {
+  aspect-ratio: 1.55;
+}
+.panelWait .watchCopy {
+  padding: 0 23px 22px;
+}
+.filmWait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16/9;
+  width: 100%;
+  background: radial-gradient(
+    ellipse at 50% 53%,
+    #1b1b1b 0,
+    #0b0b0b 33%,
+    #030303 75%
+  );
+  border-radius: 16px;
+}
+.filmIdent {
+  font:
+    clamp(32px, 5vw, 78px)/1 "Bebas Neue",
+    sans-serif;
+  letter-spacing: 0.04em;
+}
+.lightTrack {
+  width: 100%;
+  height: 2px;
+  background: #ffffff12;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.lightTrack:after {
+  content: "";
+  display: block;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  animation: dfScan 1.5s ease-in-out infinite alternate;
+}
+@keyframes dfScan {
+  from {
+    transform: translateX(-70%);
+  }
+  to {
+    transform: translateX(150%);
+  }
+}
+.embedStage {
+  position: relative;
+}
+.embedStage > .filmWait {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.embedStage iframe {
+  display: block;
+}
+#episodios .embedStage {
+  margin: 22px 0;
+}
+#episodios .embedStage iframe {
+  margin: 0;
+}
+@media (max-width: 960px) {
+  .waitLayout {
+    display: block;
+  }
+  .waitLayout .panelWait {
+    margin-top: 65px;
+  }
+  .waitHero > div {
+    width: 72%;
+  }
+}
+@media (max-width: 760px) {
+  .waitHero {
+    align-items: end;
+    padding: 240px 0 65px;
+  }
+  .waitHero > div {
+    width: 100%;
+  }
+  .ghostPoster {
+    width: 55%;
+    margin: auto;
+  }
+  .waitScreen {
+    width: 92%;
+  }
+  .waitScreen > .ghostHeading {
+    margin: 20px 0 19px;
+  }
+  .panelWait .watchArt {
+    aspect-ratio: 2.2;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghost,
+  .lightTrack:after {
+    animation: none;
+  }
+}

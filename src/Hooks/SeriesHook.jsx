@@ -22,9 +22,10 @@ export default function SerieHook() {
   const URL = `https://api.themoviedb.org/3/tv/${id}`;
 
   useEffect(() => {
+    if (!API_TOKEN) return;
     fetch(URL, opciones)
-      .then((response) => response.json())
-      .then((data) => setShow(data));
+      .then((response) => response.ok ? response.json() : false)
+      .then((data) => setShow(data)).catch(() => setShow(false));
     setepisodio(1);
   }, [URL, seasons]);
   const handleClickNext = (seasons) => {

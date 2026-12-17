@@ -1,0 +1,286 @@
+.screening {
+  position: relative;
+  isolation: isolate;
+  width: min(94%, 1750px);
+  margin: 0 auto 55px;
+  min-height: 80vh;
+}
+.roomLight {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: -140px -6vw auto;
+  height: 90vh;
+  opacity: 0.28;
+  background-size: cover;
+  background-position: center;
+  filter: blur(85px);
+  mask-image: linear-gradient(black 35%, transparent);
+}
+.watchBar,
+.watchFacts,
+.watchFacts strong,
+.watchActions,
+.watchActions > *,
+.watchControl,
+.returnFilm {
+  display: flex;
+  align-items: center;
+}
+.watchBar {
+  height: 80px;
+  gap: 17px;
+}
+.watchBar h1 {
+  font-size: 19px;
+  font-weight: 630;
+  letter-spacing: -0.03em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.watchBar .wordmark {
+  margin-left: auto;
+  font-size: 32px;
+}
+.returnFilm {
+  width: 39px;
+  height: 39px;
+  flex: none;
+  justify-content: center;
+  border-radius: 50%;
+  background: #ffffff10;
+  border: 1px solid #fff2;
+}
+.watchLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(295px, 24vw, 390px);
+  align-items: start;
+  gap: clamp(20px, 2vw, 40px);
+}
+.watchColumn {
+  min-width: 0;
+}
+.screening .screenDF {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+}
+.screening .screenDF iframe,
+.screening .nativeDF,
+.screening .emptyDF {
+  border-radius: 16px;
+  box-shadow: 0 16px 50px #0006;
+  outline: 1px solid #ffffff12;
+}
+.screening .switches {
+  order: 3;
+  margin: 15px 0;
+  gap: 20px;
+}
+.watchControl {
+  font-size: 14px;
+  color: #eee;
+  gap: 8px;
+  padding: 9px 0;
+}
+.cinemaSwitch {
+  margin-left: auto;
+}
+.watchControl:hover,
+.watchActions a:hover {
+  color: white;
+  text-decoration: underline;
+}
+.moviePanel {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #131313e0;
+  border: 1px solid #ffffff12;
+}
+.watchArt {
+  position: relative;
+  aspect-ratio: 1.55;
+  isolation: isolate;
+}
+.watchArt:after,
+.watchStill {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  inset: 0;
+}
+.watchArt:after {
+  content: "";
+  background: linear-gradient(transparent 32%, #1313139c 71%, #131313);
+}
+.watchTitle {
+  position: absolute;
+  bottom: 6%;
+  left: 8%;
+  width: 84%;
+  height: 34%;
+  object-fit: contain;
+  z-index: 1;
+  filter: drop-shadow(0 2px 5px #000c);
+}
+.watchCopy {
+  padding: 20px 23px 24px;
+}
+.watchFacts {
+  gap: 16px;
+  font-size: 13px;
+  color: #ddd;
+}
+.watchFacts strong {
+  gap: 5px;
+  color: #ffd171;
+}
+.watchCopy h2 {
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1.12;
+  margin: 12px 0 6px;
+  overflow-wrap: anywhere;
+}
+.watchCopy p {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.55;
+  font-size: 14px;
+  color: #cdcdcd;
+  margin: 18px 0 22px;
+}
+.watchActions {
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 550;
+}
+.watchActions > * {
+  gap: 7px;
+}
+.watchActions button {
+  background: #ffffff14;
+  border-radius: 10px;
+  padding: 11px 15px;
+}
+.watchActions button:hover,
+.returnFilm:hover {
+  background: #ffffff24;
+}
+.watchNext {
+  margin: 32px 0;
+}
+.watchNext h2 {
+  font-size: 24px;
+  margin-bottom: 9px;
+}
+.screening section.bg-zinc-900 {
+  max-width: none;
+  background: #141414;
+  margin-top: 30px;
+  padding: 22px;
+}
+.cinemaMode .watchLayout {
+  display: block;
+  max-width: min(100%, calc((100svh - 158px) * 16 / 9));
+  margin: auto;
+}
+.cinemaMode .moviePanel,
+.cinemaMode .roomLight {
+  display: none;
+}
+@media (max-width: 960px) {
+  .watchLayout {
+    display: block;
+  }
+  .moviePanel {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    align-items: stretch;
+  }
+  .watchArt {
+    aspect-ratio: auto;
+  }
+  .watchCopy {
+    grid-column-end: -1;
+  }
+  .watchCopy p {
+    -webkit-line-clamp: 3;
+  }
+}
+@media (max-width: 620px) {
+  .screening {
+    width: 92%;
+  }
+  .watchBar {
+    height: 64px;
+    gap: 10px;
+  }
+  .returnFilm {
+    width: 33px;
+    height: 33px;
+  }
+  .watchBar h1 {
+    font-size: 16px;
+  }
+  .watchBar .wordmark {
+    font-size: 23px;
+  }
+  .screening .switches {
+    gap: 15px;
+    margin: 10px 0 20px;
+  }
+  .watchControl span {
+    display: none;
+  }
+  .watchControl {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .screening .screenDF iframe,
+  .screening .nativeDF,
+  .screening .emptyDF {
+    border-radius: 10px;
+  }
+  .moviePanel {
+    display: block;
+  }
+  .watchArt {
+    aspect-ratio: 2.2;
+  }
+  .watchCopy {
+    padding: 13px 18px 20px;
+  }
+  .watchCopy p {
+    margin: 12px 0 17px;
+  }
+  .cinemaMode .watchLayout {
+    width: 100vw;
+    max-width: none;
+    margin-left: -4vw;
+  }
+  .cinemaMode .switches {
+    padding: 0 4vw;
+  }
+  .watchNext h2 {
+    font-size: 21px;
+  }
+  .watchNext {
+    margin: 26px 0;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .screening .watchBar {
+    height: 48px;
+  }
+  .screening .watchColumn {
+    max-width: calc((100svh - 54px) * 16 / 9);
+    margin: auto;
+  }
+  .cinemaMode .watchLayout {
+    max-width: none;
+  }
+}

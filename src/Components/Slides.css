@@ -1,0 +1,53 @@
+@keyframes dfCamera {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.055);
+  }
+}
+@keyframes dfDissolve {
+  from {
+    opacity: 0.52;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .billboard .movingScene,
+  .movieStage .movingScene,
+  .collectionHero .movingScene {
+    animation:
+      dfCamera 9s ease-out forwards,
+      dfDissolve 0.65s ease-out;
+    transform-origin: 60% 40%;
+  }
+}
+.stills .slideToggle,
+.pager .slideToggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0006;
+  border: 1px solid #fff5;
+  outline: none;
+  opacity: 1;
+}
+.slideToggle:focus-visible {
+  outline: 2px solid white;
+}
+.stills button:not(.slideToggle) {
+  flex-shrink: 1;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .stills button:not(.slideToggle) {
+    width: calc((100% - 68px) / 5);
+  }
+}

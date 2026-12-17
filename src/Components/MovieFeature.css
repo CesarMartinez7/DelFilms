@@ -1,0 +1,389 @@
+.movieFeature {
+  padding-bottom: 45px;
+}
+.movieStage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #090909;
+}
+.movieFrame,
+.movieStage:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.movieFrame {
+  width: 85%;
+  left: auto;
+  object-position: center 35%;
+  animation: expose 0.5s ease-out;
+}
+@keyframes expose {
+  from {
+    opacity: 0.5;
+    transform: scale(1.015);
+  }
+}
+.movieStage:after {
+  content: "";
+  width: 100%;
+  z-index: -1;
+  background:
+    linear-gradient(0deg, #090909 0%, transparent 43%),
+    linear-gradient(
+      90deg,
+      #090909 15%,
+      #090909d9 29%,
+      #09090955 57%,
+      transparent 85%
+    );
+}
+.frameContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2%;
+  min-height: clamp(585px, 47vw, 790px);
+  padding: 116px 0 64px;
+}
+.movieText {
+  width: 48%;
+  max-width: 655px;
+}
+.movieText h1 {
+  font-size: clamp(42px, 5vw, 86px);
+  line-height: 0.99;
+  letter-spacing: -0.055em;
+  font-weight: 850;
+  text-wrap: balance;
+}
+.movieText h1 img {
+  width: 90%;
+  height: clamp(112px, 10vw, 175px);
+  object-fit: contain;
+  object-position: left center;
+  filter: drop-shadow(0 2px 6px #0009);
+}
+.facts,
+.facts b,
+.movieActions,
+.movieActions > button,
+.stills,
+.castLine,
+.creditsDF,
+.creditsDF button span,
+.filterTitle {
+  display: flex;
+  align-items: center;
+}
+.facts {
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 550;
+  margin: 24px 0 17px;
+}
+.facts b {
+  color: #ffcf61;
+  gap: 6px;
+}
+.facts span + span {
+  border-left: 1px solid #ffffff50;
+  padding-left: 14px;
+}
+.story {
+  font-size: clamp(15px, 1.12vw, 18px);
+  line-height: 1.62;
+  color: #e3e3e3;
+  max-width: 58ch;
+  text-shadow: 0 1px 3px #000;
+}
+.story button {
+  margin-left: 7px;
+  font-weight: 700;
+  color: #fff;
+}
+.movieActions {
+  gap: 13px;
+  margin: 26px 0;
+}
+.movieActions > button {
+  height: 51px;
+  justify-content: center;
+  gap: 9px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.movieActions .specular-button {
+  background: #ffffff19;
+  padding: 0 28px;
+}
+.previewFilm,
+.saveFilm {
+  border: 1px solid #ffffff40;
+  background: #19191988;
+  backdrop-filter: blur(14px);
+  border-radius: 16px;
+  padding: 0 23px;
+}
+.saveFilm {
+  border-radius: 50%;
+  width: 51px;
+  padding: 0;
+}
+.movieActions > button:hover {
+  background: #ffffff36;
+}
+.director {
+  font-size: 14px;
+  color: #aaa;
+}
+.director strong {
+  margin-left: 8px;
+  color: #eee;
+  font-weight: 550;
+}
+.stills {
+  align-self: flex-end;
+  gap: 9px;
+  width: 46%;
+  justify-content: flex-end;
+}
+.stills button {
+  width: 18%;
+  aspect-ratio: 1.65;
+  border-radius: 8px;
+  overflow: hidden;
+  opacity: 0.65;
+  outline: 1px solid #ffffff44;
+}
+.stills img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stills button[aria-pressed="true"],
+.stills button:hover {
+  opacity: 1;
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+.movieFeature h2 {
+  font-size: clamp(22px, 1.9vw, 32px);
+}
+.castLine {
+  gap: 18px;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 12px 0 30px;
+  align-items: start;
+}
+.castLine article {
+  flex: 0 0 clamp(117px, 10.5vw, 180px);
+}
+.castLine img {
+  width: 100%;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: 50% 22%;
+  border-radius: 12px;
+  background: #181818;
+}
+.castLine strong,
+.castLine small {
+  display: block;
+  line-height: 1.35;
+}
+.castLine strong {
+  font-size: 15px;
+  margin: 11px 0 4px;
+}
+.creditsDF {
+  padding: 34px 0;
+  margin: 10px 0 36px;
+  border-block: 1px solid #ffffff1c;
+  gap: 35px;
+}
+.creditsDF button {
+  width: 158px;
+  flex: none;
+}
+.creditsDF button img {
+  width: 100%;
+  border-radius: 10px;
+}
+.creditsDF button span {
+  gap: 7px;
+  justify-content: center;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.creditsDF blockquote {
+  font-style: italic;
+  color: #c9c9c9;
+  margin: 8px 0;
+}
+.creditsDF dl {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+.creditsDF dl div {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 5px;
+}
+.creditsDF dt {
+  width: 110px;
+  flex: none;
+  color: #999;
+}
+.filmDialog {
+  width: min(92vw, 1050px);
+  margin: auto;
+  background: #101010;
+  color: white;
+  border-radius: 16px;
+}
+.filmDialog::backdrop {
+  background: #000c;
+  backdrop-filter: blur(5px);
+}
+.filmDialog button {
+  display: block;
+  margin: 10px 12px 10px auto;
+}
+.filmDialog iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+}
+.filterTitle {
+  justify-content: space-between;
+  gap: 16px;
+  margin: 30px 0 25px;
+  flex-wrap: wrap;
+}
+.filterTitle h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 930px) {
+  .frameContent {
+    flex-direction: column;
+    align-items: start;
+    gap: 30px;
+    padding: 140px 0 40px;
+  }
+  .movieText {
+    width: 70%;
+  }
+  .stills {
+    width: min(100%, 520px);
+  }
+}
+@media (max-width: 760px) {
+  .movieFrame {
+    width: 100%;
+    height: 410px;
+    object-position: center top;
+  }
+  .movieStage:after {
+    background: linear-gradient(
+      #000c,
+      transparent 155px,
+      #09090980 258px,
+      #090909 410px
+    );
+  }
+  .frameContent {
+    padding: 247px 0 28px;
+    gap: 24px;
+    min-height: 0;
+  }
+  .movieText {
+    width: 100%;
+  }
+  .movieText h1 img {
+    width: 83%;
+    height: 92px;
+  }
+  .facts {
+    font-size: 12px;
+    gap: 9px;
+    margin: 16px 0 12px;
+  }
+  .facts span + span {
+    padding-left: 9px;
+  }
+  .story {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .movieActions {
+    margin: 18px 0;
+    gap: 9px;
+  }
+  .movieActions > button {
+    height: 44px;
+    font-size: 14px;
+  }
+  .movieActions .specular-button,
+  .previewFilm {
+    padding: 0 14px;
+  }
+  .saveFilm {
+    width: 44px;
+  }
+  .stills {
+    align-self: start;
+    justify-content: start;
+    gap: 7px;
+    padding: 3px;
+  }
+  .stills button {
+    width: calc(20% - 6px);
+    border-radius: 5px;
+  }
+  .creditsDF {
+    flex-direction: column;
+    align-items: start;
+    gap: 16px;
+  }
+  .movieFeature .arrows {
+    display: flex;
+  }
+  .castLine {
+    gap: 12px;
+  }
+  .trends .line {
+    flex-wrap: wrap;
+  }
+  .trends .line .arrows {
+    gap: 5px;
+  }
+  .trends .line .arrows > button {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.movieFeature .line h2 {
+  width: auto;
+}
+.movieFeature .line {
+  flex-wrap: nowrap;
+}
+.movieFeature .arrows > button {
+  width: 32px;
+  height: 32px;
+}
+.page .filterTitle h2 {
+  margin: 0;
+}
+.frameContent {
+  position: relative;
+}

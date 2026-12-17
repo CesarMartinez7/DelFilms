@@ -1,84 +1,186 @@
-import { useEffect, useState, useReducer, act } from "react";
-import { useNavigate } from "react-router-dom";
-import { Icon } from "@iconify/react/dist/iconify.js";
-import Alert from "../Components/Alert";
-import noImage from "../assets/noImage.webp";
-import FavoriteHook from "../Hooks/FavoriteHook";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Shuffle, Trash2, Plus, Bookmark } from "lucide-react";
+import FuseButton from "../reactbits/FuseButton";
+import SpecularButton from "../reactbits/SpecularButton";
+import { saved, getTitle } from "../Components/Detail";
+import { Poster, TypeSwitch } from "../Components/Data";
+import { CardsLoading } from "../Components/LoadingSkeleton";
+import { useSlides, Scene } from "../Components/Slides";
+import "./Favorite.css";
 
-export default function Favorite({ arrayLocalStorage }) {
+function CollectionHero({ items }) {
+  const available = items.filter((x) => x.item);
+  const backgrounds = available.filter((x) => x.item.backdrop_path).slice(0, 8);
+  const { index, root, control, stopped } = useSlides(backgrounds.length);
+  const featured =
+    backgrounds[index % (backgrounds.length || 1)] || available[0];
   const navigate = useNavigate();
-  const [firstSession, setFirstSession] = useState(null);
-  const [fetching, loaded, isOpen, setFetching] = FavoriteHook({
-    arrayLocalStorage,
-  });
-
-  const handleClickDelete = (fetching, movie) => {
-    let resultado = fetching.filter((result) => result.id !== movie?.id);
-    setFetching(resultado);
-    const ids = new Array();
-    resultado.map((list) => ids.push(list?.id));
-    localStorage.setItem("movieFavorite", JSON.stringify(ids));
-  };
-
-  if (fetching.length === 0) {
-    return (
-      <div className="flex justify-center flex-col items-center h-screen">
-        <h3 className="font-bold text-[6rem]">{"T_T"}</h3>
-        <h2 className="text-2xl text-center">
-          Lo sentimos, no tienes películas añadidas a favoritos .
-        </h2>
-      </div>
-    );
-  } else if (loaded) {
-    return (
-      <>
-        <div
-          className={
-            isOpen && firstSession
-              ? "p-4 filter grayscale h-screen blur-[1px] "
-              : "p-4 h-screen"
-          }
-        >
-          <div className="flex justify-between items-center">
-            <h3 className="font-semibold text-2xl my-7">Tus Favoritos</h3>
-            <div>
-              <button className="btn btn-ghost back" onClick={()=>{
-                localStorage.setItem("movieFavorite", "[]")
-                location.reload()
-              }}>Limpiar todo</button>
-            </div>
-          </div>
-          <ul className="p-4 grid grid-cols-3  md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-8 2xl:grid-cols-9 md:gap-3 gap-1">
-            {fetching.map((movie) => (
-              <li key={movie?.id} className="p-2">
-                <img
-                  src={
-                    movie.poster_path === null
-                      ? noImage
-                      : `https://image.tmdb.org/t/p/w500${movie?.poster_path}`
-                  }
-                  alt={movie.title}
-                  className="w-full h-auto rounded-2xl"
-                  onClick={() => {
-                    navigate(`/movie/${movie?.id}`);
-                  }}
-                />
-                <div className="flex justify-between items-center mt-3">
-                  <h4 className="font-semibold text-sm">{movie?.title}</h4>
-                  <button
-                    className="btn btn-sm rounded-lg glass"
-                    onClick={() => {
-                      handleClickDelete(fetching, movie);
-                    }}
-                  >
-                    Remover
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </>
-    );
+  const movies = items.filter((x) => x.type === "movie").length;
+  function surprise() {
+    const x = available[Math.floor(Math.random() * available.length)];
+    navigate("/" + x.type + "/" + x.id);
   }
+  return (
+    <section className="collectionHero" ref={root}>
+      <Scene
+        stopped={stopped}
+        className="collectionImage"
+        src={
+          "https://image.tmdb.org/t/p/w1280" +
+          (featured?.item.backdrop_path || "/eZ239CUp1d6OryZEBPnO2n87gMG.jpg")
+        }
+      />
+      <div className="collectionCopy">
+        <h1>Mi lista</h1>
+        {items.length ? (
+          <p>
+            {movies} {movies === 1 ? "película" : "películas"} <span>·</span>{" "}
+            {items.length - movies}{" "}
+            {items.length - movies === 1 ? "serie" : "series"}
+          </p>
+        ) : (
+          <p>
+            Guarda películas y series con el botón + para encontrarlas aquí.
+          </p>
+        )}
+        {available.length > 1 ? (
+          <SpecularButton size="md" onClick={surprise}>
+            <Shuffle size={17} />
+            Elegir al azar
+          </SpecularButton>
+        ) : (
+          <Link className="action primary" to="/search">
+            <Plus size={18} />
+            Explorar catálogo
+          </Link>
+        )}
+      </div>
+      {featured?.item.backdrop_path && (
+        <div className="collectionCaption">
+          {control}
+          <Link to={"/" + featured.type + "/" + featured.id}>
+            {featured.item.title || featured.item.name}
+          </Link>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export default function Favorite() {
+  const [items, set] = useState(null);
+  const [filter, choose] = useState("all");
+  useEffect(() => {
+    const controller = new AbortController();
+    const entries = ["movie", "series"].flatMap((type) =>
+      saved(type + "Favorite")
+        .slice()
+        .reverse()
+        .map((id) => ({ type, id })),
+    );
+    Promise.all(
+      entries.map(async (entry) => ({
+        ...entry,
+        item: await getTitle(
+          (entry.type === "movie" ? "movie/" : "tv/") + entry.id,
+          controller.signal,
+        ).catch(() => null),
+      })),
+    ).then((data) => {
+      if (!controller.signal.aborted) set(data);
+    });
+    return () => controller.abort();
+  }, []);
+  function save({ type, id }, restore) {
+    const key = type + "Favorite";
+    const data = saved(key).filter((n) => n !== id);
+    if (restore) data.push(id);
+    localStorage.setItem(key, JSON.stringify(data));
+  }
+  function finish({ type, id }) {
+    set((current) => current.filter((x) => x.type !== type || x.id !== id));
+  }
+  function clear() {
+    if (!confirm("¿Vaciar toda tu lista?")) return;
+    localStorage.removeItem("movieFavorite");
+    localStorage.removeItem("seriesFavorite");
+    set([]);
+    choose("all");
+  }
+  if (!items)
+    return (
+      <main className="wrap libraryDF">
+        <div className="ghost collectionWait" />
+        <CardsLoading />
+      </main>
+    );
+  const visible = (x) =>
+    filter === "all" || x.type === (filter === "tv" ? "series" : "movie");
+  return (
+    <main className="wrap libraryDF">
+      <CollectionHero items={items} />
+      {items.length > 0 && (
+        <>
+          <div className="collectionTools">
+            <TypeSwitch type={filter} onChange={choose} />
+            <button aria-label="Vaciar lista" onClick={clear}>
+              <Trash2 size={16} />
+              <span>Vaciar lista</span>
+            </button>
+          </div>
+          {!items.some(visible) && (
+            <p className="copy">
+              Todavía no guardaste {filter === "tv" ? "series" : "películas"}.{" "}
+              <Link to={filter === "tv" ? "/series" : "/search?type=movie"}>
+                Explorar →
+              </Link>
+            </p>
+          )}
+          <div className="shelf">
+            {items.map((x) => (
+              <div
+                className="savedEntry"
+                key={x.type + x.id}
+                hidden={!visible(x)}
+              >
+                {x.item ? (
+                  <Poster item={x.item} type={x.type} />
+                ) : (
+                  <div className="missingEntry">
+                    <Bookmark />
+                    Título no disponible
+                  </div>
+                )}
+                <FuseButton
+                  label="Quitar"
+                  doneLabel="Quitado"
+                  undoLabel="Deshacer"
+                  size="md"
+                  radius={13}
+                  undoWindow={4000}
+                  fuse="timer"
+                  commitOn="press"
+                  pauseOnHover
+                  settle="reset"
+                  onCommit={() => save(x, false)}
+                  onUndo={() => save(x, true)}
+                  onFuseEnd={() => finish(x)}
+                />
+              </div>
+            ))}
+          </div>
+        </>
+      )}
+      {!items.length && (
+        <section className="emptyCollection">
+          <h2>¿Qué te apetece ver?</h2>
+          <div>
+            <Link to="/search?type=movie">Películas ↗</Link>
+            <Link to="/series">Series ↗</Link>
+          </div>
+        </section>
+      )}
+    </main>
+  );
 }

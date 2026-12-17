@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import PlayButton from "./PlayButton";
 import ShareButton from "./ShareButton";
 import { Bookmark, Check, SkipBack, SkipForward, Download } from "lucide-react";
-import FreeProviders from "./FreeProviders";
 import fallback from "../assets/noImage.webp";
 
 const token = import.meta.env.VITE_API_TOKEN;
@@ -103,7 +102,6 @@ function Episodes({ show, direct }) {
           <SkipForward size={17} />
         </button>
       </Player>
-      <FreeProviders path={"tv/" + show.id + "/season/" + number} />
     </section>
   );
 }

@@ -15,7 +15,6 @@ import { Logo } from "./Navbar";
 import BackButton from "./BackButton";
 import { Poster } from "./Data";
 import Player from "./Player";
-import FreeProviders from "./FreeProviders";
 import "./MovieServer.css";
 
 export default function MovieServer() {
@@ -181,7 +180,6 @@ function Screening({ id }) {
           </div>
         </section>
       )}
-      <FreeProviders path={"movie/" + id} />
     </main>
   );
 }

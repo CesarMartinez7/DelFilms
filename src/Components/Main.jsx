@@ -6,26 +6,14 @@ import { ArrowUpRight, Heart, Film, Tv } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Info, Plus, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { saved } from "./Detail";
-import { Poster, Trends } from "./Data";
+import { Trends } from "./Data";
+import GenreRows from "./GenreRows";
 import SpotlightCard from "./SpotlightCard";
 import LogoLoop from "../reactbits/LogoLoop";
 import BlurText from "../reactbits/BlurText";
 import AnimatedContent from "../reactbits/AnimatedContent";
 import first from "../Mock/marque1.json";
 import second from "../Mock/marque2.json";
-
-function reel(collection, order) {
-  return order.map((i) => {
-    const movie = collection.results[i];
-    return {
-      node: <Poster item={movie} type="movie" compact />,
-    };
-  });
-}
-const reels = [
-  reel(first, [0, 15, 3, 7, 18, 6, 16, 4, 8]),
-  reel(second, [14, 1, 17, 2, 10, 15, 18, 19, 9]),
-];
 
 const selection = [
   [
@@ -173,25 +161,7 @@ export default function Main() {
       <Billboard />
       <div className="wrap homeRows">
         <Trends />
-        <section className="curated">
-          <h2>Selección de DelFilms</h2>
-          <div className="reels">
-            {reels.map((logos, i) => (
-              <LogoLoop
-                key={i}
-                logos={logos}
-                ariaLabel={"Selección de películas " + (i + 1)}
-                direction={i ? "right" : "left"}
-                speed={i ? 21 : 25}
-                gap={17}
-                logoHeight={210}
-                draggable={false}
-                pauseOnHover
-                fadeOutWidth={0.09}
-              />
-            ))}
-          </div>
-        </section>
+        <GenreRows />
 
         <AnimatedContent distance={20} duration={0.6}>
           <div className="features">

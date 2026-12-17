@@ -1,0 +1,77 @@
+.genreRows {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  scroll-margin-top: 108px;
+  gap: 19px;
+  margin: 25px 0 38px;
+}
+@container (max-width: 135px) {
+  .genreRow .reverse {
+    padding: 7cqw;
+  }
+  .genreRow .reverse p {
+    display: none;
+  }
+  .genreRow .reverse a {
+    padding: 4px 0;
+  }
+  .genreRow .rating {
+    top: 7px;
+    left: 7px;
+    padding: 3px 6px;
+    font-size: 11px;
+  }
+}
+@container (max-width: 100px) {
+  .genreRow .reverse small {
+    display: none;
+  }
+  .genreRow .reverse div {
+    font-size: 11px;
+  }
+}
+.genreRow {
+  min-width: 0;
+}
+.genreRow > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+.genreRow > header h2 {
+  font-size: clamp(21px, 1.8vw, 30px);
+  margin: 0;
+}
+.genreRow .arrows {
+  display: flex;
+  margin: 0;
+  gap: 20px;
+}
+.genreRow .strip {
+  --cols: 7;
+  --gap: 14px;
+  gap: var(--gap);
+  min-height: 0;
+}
+@media (max-width: 1050px) {
+  .genreRow .strip {
+    --cols: 5.5;
+  }
+}
+@media (max-width: 760px) {
+  .genreRows {
+    gap: 16px;
+    margin: 18px 0 30px;
+  }
+  .genreRow > header h2 {
+    font-size: 18px;
+  }
+  .genreRow .strip {
+    --cols: 3.1;
+    --gap: 10px;
+  }
+  .genreRow .arrows {
+    gap: 10px;
+  }
+}

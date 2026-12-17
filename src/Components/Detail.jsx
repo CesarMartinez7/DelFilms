@@ -4,6 +4,7 @@ import Player from "./Player";
 import Select from "./Select";
 import { useEffect, useState } from "react";
 import PlayButton from "./PlayButton";
+import ShareButton from "./ShareButton";
 import { Bookmark, Check, SkipBack, SkipForward, Download } from "lucide-react";
 import FreeProviders from "./FreeProviders";
 import fallback from "../assets/noImage.webp";
@@ -54,6 +55,7 @@ function Episodes({ show, direct }) {
   if (!active) return <p>No hay episodios disponibles.</p>;
   const path = show.id + "/" + number + "/" + ep;
   const servers = {
+    frameXTV: "https://framextv.fun/embed/" + path + "?autoplay=0&muted=0&controls=1&progress=1&skipIntro=1&episodeSelector=1&nextEpisode=1&color=bdbdbd",
     VidLink: "https://vidlink.pro/tv/" + path + "?autoplay=false",
     Embed: "https://embed.su/embed/tv/" + path,
     "VidSrc.tw": "https://vidsrc.tw/embed/tv/" + path,
@@ -153,6 +155,11 @@ export default function Detail({ id, series, direct }) {
         download={download}
       />
     );
+  if (series)
+    return (
+      <MovieFeature movie={item} series added={added} toggle={toggle}
+        download={download} episodes={<Episodes show={item} direct={direct} />} />
+    );
   return (
     <main className="wrap page">
       <div className="detail">
@@ -185,6 +192,7 @@ export default function Detail({ id, series, direct }) {
           <p className="copy">{item.overview || item.tagline}</p>
           <div className="actions">
             <PlayButton id={id} series={series} />
+            <ShareButton title={title} />
             <button className="action" onClick={toggle}>
               {added ? <Check size={18} /> : <Bookmark size={18} />}
               {added ? "En mi lista" : "Mi lista"}

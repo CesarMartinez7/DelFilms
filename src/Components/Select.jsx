@@ -20,9 +20,9 @@ export default function Select(props) {
     <div className="selectHost" onKeyDown={followOption}>
       <GlideSelect
         showTags
-        accentColor="#f5f5f5"
-        surfaceColor="#1c1c1f"
-        highlightColor="#303033"
+        accentColor="#bdbdbd"
+        surfaceColor="#171717"
+        highlightColor="#383838"
         textColor="#f5f5f5"
         size="md"
         radius={12}

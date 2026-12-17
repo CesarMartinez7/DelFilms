@@ -285,13 +285,14 @@ export default function Player({
   onHostChange,
 }) {
   const [choice, setChoice] = useState("");
-  const host = choice || "VidSrc.tw";
+  const host = choice || (servers.frameXTV ? "frameXTV" : "VidSrc.tw");
   return (
     <div className="screenDF">
       <div className="switches">
         <Select
           ariaLabel="Servidor"
           options={[
+            ...(servers.frameXTV ? ["frameXTV"] : []),
             "VidSrc.tw",
             "DelFilms",
             ...Object.keys(servers).filter((name) => name !== "VidSrc.tw"),
@@ -304,7 +305,11 @@ export default function Player({
         />
         {children}
       </div>
-      {host === "DelFilms" ? (
+      {host === "frameXTV" ? (
+        <iframe key={servers.frameXTV} title="frameXTV" src={servers.frameXTV}
+          allowFullScreen allow="autoplay; encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin" />
+      ) : host === "DelFilms" ? (
         <OwnSource key={mediaKey} mediaKey={mediaKey} />
       ) : (
         <EmbedFrame

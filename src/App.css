@@ -41,11 +41,8 @@ button:hover,
 a:hover {
   color: var(--accent);
 }
-.catalogTitle,
 .line,
 .arrows,
-.finder,
-footer,
 h2,
 .actions,
 .features a,
@@ -54,41 +51,11 @@ h2,
   display: flex;
   align-items: center;
 }
-.catalogTitle {
-  justify-content: space-between;
-}
 .arrows > button,
 .action {
   border: 1px solid var(--line);
   background: #ffffff06;
   border-radius: 12px;
-}
-.popup,
-.suggest {
-  position: absolute;
-  z-index: 20;
-  top: calc(100% + 7px);
-  right: 0;
-  width: min(440px, 100%);
-  background: #171717;
-  border-radius: 18px;
-  box-shadow: 0 22px 55px #0009;
-}
-.suggest {
-  width: 100%;
-  overflow: hidden;
-  border: 1px solid var(--line);
-}
-.suggest a {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 13px 18px;
-  font-size: 14px;
-}
-.suggest a:hover,
-.suggest a:focus {
-  background: #ffffff0a;
 }
 .eyebrow {
   color: #aaa;
@@ -99,38 +66,9 @@ h2,
   line-height: 1.7;
   font-size: clamp(15px, 1.2vw, 18px);
 }
-.finder {
-  width: min(100%, 450px);
-  position: relative;
-  gap: 13px;
-  padding: 8px 9px 8px 20px;
-  background: #191919;
-  border: 1px solid #ffffff21;
-  border-radius: 17px;
-  color: #989898;
-}
-
-.finder:focus-within {
-  border-color: var(--accent);
-}
-.finder input {
-  min-width: 0;
-  flex: 1;
-  background: transparent;
-  outline: none;
-  color: white;
-  font-size: 15px;
-}
-.go,
 .arrows > button {
   display: grid;
   place-items: center;
-}
-.finder .go {
-  width: 40px;
-  height: 40px;
-  padding: 0;
-  flex: none;
 }
 .line {
   gap: 22px;
@@ -195,8 +133,7 @@ h2 svg,
   display: flex;
   align-items: center;
   gap: 5px;
-  background: #080808dc;
-  backdrop-filter: blur(8px);
+  background: #080808ed;
   border-radius: 9px;
   padding: 5px 8px;
   color: white;
@@ -234,22 +171,6 @@ small {
   font-weight: 750;
 }
 .features svg:last-child {
-  margin-left: auto;
-}
-footer.wrap {
-  margin-top: auto;
-  padding: 32px 0;
-  border-top: 1px solid var(--line);
-  gap: 22px;
-  font-size: 14px;
-}
-footer .wordmark {
-  font-size: 19px;
-}
-footer .mark {
-  zoom: 0.75;
-}
-footer a:last-child {
   margin-left: auto;
 }
 .page {
@@ -373,20 +294,6 @@ footer a:last-child {
   .features .spotlight-card {
     padding: 20px;
   }
-  footer.wrap {
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-  footer small {
-    order: 3;
-    width: 100%;
-  }
-  .catalogTitle {
-    flex-direction: column;
-    align-items: start;
-    gap: 20px;
-    height: auto;
-  }
   .page {
     padding-top: 28px;
   }
@@ -438,6 +345,33 @@ footer a:last-child {
   height: 78px;
   gap: 54px;
   position: relative;
+}
+.navBrand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.backButton {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  margin-inline: -12px -9px;
+  display: grid;
+  place-items: center;
+  color: #ddd;
+  background: transparent;
+  border: 0;
+  touch-action: manipulation;
+}
+.backButton:hover {
+  color: #fff;
+}
+.backButton:active {
+  transform: translateX(-2px);
+}
+.backButton:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -5px;
 }
 .wordmark {
   font-family: "Bebas Neue", sans-serif;
@@ -614,6 +548,7 @@ footer a:last-child {
   width: 100%;
   height: 100%;
   display: block;
+  box-shadow: 0 8px 18px #0005;
 }
 .reverse {
   padding: 9cqw;
@@ -707,6 +642,19 @@ footer a:last-child {
     height: 94px;
     padding-bottom: 38px;
     gap: 12px;
+  }
+  .navBrand {
+    gap: 9px;
+  }
+  .cinemaBar .tools {
+    gap: 10px;
+  }
+  .cinemaBar .tools > * {
+    display: flex;
+    min-height: 44px;
+    min-width: 44px;
+    align-items: center;
+    justify-content: center;
   }
   .cinemaNav.over {
     margin-bottom: -94px;
@@ -805,6 +753,9 @@ footer a:last-child {
   }
 }
 @media (max-width: 360px) {
+  .cinemaBar .tools a span {
+    display: none;
+  }
   .heroLinks a {
     padding: 0 9px;
     font-size: 12px;
@@ -836,20 +787,6 @@ footer a:last-child {
 .page section.bg-zinc-900 .selectHost .glide-select__menu {
   left: auto;
   right: 0;
-}
-.suggest {
-  background: #1c1c1f;
-  border-radius: 12px;
-  padding: 4px;
-  color: #f5f5f5;
-}
-.suggest a {
-  border-radius: 8px;
-  transition: background 220ms;
-}
-.suggest a:hover,
-.suggest a:focus {
-  background: #303033;
 }
 @media (max-width: 600px) {
   .switches .selectHost:nth-child(2) .glide-select__menu {

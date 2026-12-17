@@ -22,8 +22,7 @@
 .watchFacts strong,
 .watchActions,
 .watchActions > *,
-.watchControl,
-.returnFilm {
+.watchControl {
   display: flex;
   align-items: center;
 }
@@ -42,15 +41,6 @@
 .watchBar .wordmark {
   margin-left: auto;
   font-size: 32px;
-}
-.returnFilm {
-  width: 39px;
-  height: 39px;
-  flex: none;
-  justify-content: center;
-  border-radius: 50%;
-  background: #ffffff10;
-  border: 1px solid #fff2;
 }
 .watchLayout {
   display: grid;
@@ -166,8 +156,7 @@
   border-radius: 10px;
   padding: 11px 15px;
 }
-.watchActions button:hover,
-.returnFilm:hover {
+.watchActions button:hover {
   background: #ffffff24;
 }
 .watchNext {
@@ -218,10 +207,6 @@
   .watchBar {
     height: 64px;
     gap: 10px;
-  }
-  .returnFilm {
-    width: 33px;
-    height: 33px;
   }
   .watchBar h1 {
     font-size: 16px;

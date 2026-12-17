@@ -46,11 +46,17 @@ function Episodes({ show, direct }) {
       document.getElementById("episodios")?.scrollIntoView({ block: "start" });
   }, [direct]);
   const seasons = show.seasons.filter((s) => s.episode_count > 0);
+  const query = new URLSearchParams(location.search);
+  const resume = seasons.find((s) => String(s.season_number) === query.get("season"));
+  const episode = Number(query.get("episode"));
   const [number, setNumber] = useState(
+    resume?.season_number ??
     seasons.find((s) => s.season_number === 1)?.season_number ??
       seasons[0]?.season_number,
   );
-  const [ep, setEp] = useState(1);
+  const [ep, setEp] = useState(
+    Number.isInteger(episode) && episode > 0 && episode <= resume?.episode_count ? episode : 1,
+  );
   const active = seasons.find((s) => s.season_number === number);
   if (!active) return <p>No hay episodios disponibles.</p>;
   const path = show.id + "/" + number + "/" + ep;
@@ -59,12 +65,16 @@ function Episodes({ show, direct }) {
     VidLink: "https://vidlink.pro/tv/" + path + "?autoplay=false",
     Embed: "https://embed.su/embed/tv/" + path,
     "VidSrc.tw": "https://vidsrc.tw/embed/tv/" + path,
+    "VidSrc.sh": "https://vidsrc.sh/embed/tv/" + path,
+    "VidSrc.to": "https://vidsrc.to/embed/tv/" + path,
   };
   return (
     <section id="episodios">
       <h2>Episodios</h2>
       <Player
         mediaKey={"tv/" + path}
+        title={show.name}
+        art={show.backdrop_path || show.poster_path}
         servers={servers}
         preview={show.backdrop_path}
         defer={!direct && location.hash !== "#episodios"}

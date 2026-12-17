@@ -1,320 +1,60 @@
-import CircleButton from "./CircleButton";
 import { FilmLoader } from "./LoadingSkeleton";
 import { useEffect, useRef, useState } from "react";
-import {
-  Play,
-  Pause,
-  RotateCcw,
-  RotateCw,
-  Volume2,
-  VolumeX,
-  Maximize,
-  Minimize,
-  FolderOpen,
-  Film,
-  ShieldCheck,
-  ShieldOff,
-} from "lucide-react";
+import { Play, ShieldCheck, ShieldOff, X } from "lucide-react";
 import Select from "./Select";
-import media from "../media";
 import "./Player.css";
+import { updateHistory } from "../watchHistory";
 
-function clock(n) {
-  const seconds = Math.floor(n || 0);
-  const parts = [Math.floor(seconds / 60) % 60, seconds % 60];
-  if (seconds >= 3600) parts.unshift(Math.floor(seconds / 3600));
-  return parts.map((x) => String(x).padStart(2, "0")).join(":");
-}
-function Video({ source, storageKey }) {
-  const ref = useRef(null);
-  const [playing, setPlaying] = useState(false);
-  const [time, setTime] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [volume, setVolume] = useState(1);
-  const [error, setError] = useState("");
-  const [full, setFull] = useState(false);
-  useEffect(() => {
-    const video = ref.current;
-    let hls,
-      disposed = false;
-    const fail = () => {
-      if (!disposed)
-        setError(
-          "No se pudo reproducir esta fuente. Comprueba el enlace, el formato o el acceso al vídeo.",
-        );
-    };
-    const fullscreen = () => setFull(Boolean(document.fullscreenElement));
-    document.addEventListener("fullscreenchange", fullscreen);
-    video.addEventListener("error", fail);
-    if (
-      /\.m3u8(?:$|[?#])/i.test(source) &&
-      !video.canPlayType("application/vnd.apple.mpegurl")
-    ) {
-      import("hls.js")
-        .then(({ default: Hls }) => {
-          if (disposed) return;
-          if (!Hls.isSupported()) return fail();
-          hls = new Hls();
-          hls.on(Hls.Events.ERROR, (_, data) => {
-            if (data.fatal) fail();
-          });
-          hls.loadSource(source);
-          hls.attachMedia(video);
-        })
-        .catch(fail);
-    } else video.src = source;
-    return () => {
-      disposed = true;
-      document.removeEventListener("fullscreenchange", fullscreen);
-      video.removeEventListener("error", fail);
-      hls?.destroy();
-      video.removeAttribute("src");
-      video.load();
-    };
-  }, [source]);
-  function toggle() {
-    const v = ref.current;
-    if (v.paused)
-      v.play().catch(() => setError("No se pudo iniciar el vídeo."));
-    else v.pause();
-  }
-  function seek(t) {
-    if (duration) ref.current.currentTime = Math.max(0, Math.min(t, duration));
-  }
-  function changeVolume(v) {
-    ref.current.volume = v;
-    ref.current.muted = v === 0;
-  }
-  function fullscreen() {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else if (ref.current.parentElement.requestFullscreen)
-      ref.current.parentElement.requestFullscreen();
-    else ref.current.webkitEnterFullscreen?.();
-  }
-  return (
-    <div
-      className="nativeDF"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.target !== e.currentTarget) return;
-        if (e.key === " ") {
-          e.preventDefault();
-          toggle();
-        }
-        if (e.key === "ArrowLeft") seek(time - 10);
-        if (e.key === "ArrowRight") seek(time + 10);
-      }}
-    >
-      <video
-        ref={ref}
-        playsInline
-        preload="metadata"
-        onClick={toggle}
-        onDoubleClick={fullscreen}
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onDurationChange={(e) =>
-          setDuration(
-            Number.isFinite(e.target.duration) ? e.target.duration : 0,
-          )
-        }
-        onLoadedMetadata={(e) => {
-          const last = Number(localStorage.getItem(storageKey));
-          if (last > 0 && last < e.target.duration - 3)
-            e.target.currentTime = last;
-        }}
-        onTimeUpdate={(e) => {
-          const t = e.target.currentTime;
-          setTime(t);
-          if (!e.target.ended && Number.isFinite(e.target.duration))
-            localStorage.setItem(storageKey, String(Math.floor(t)));
-        }}
-        onEnded={() => localStorage.removeItem(storageKey)}
-        onVolumeChange={(e) => setVolume(e.target.muted ? 0 : e.target.volume)}
-      />
-      {error ? (
-        <p role="alert">{error}</p>
-      ) : (
-        !playing && (
-          <div className="bigPlay">
-            <CircleButton aria-label="Iniciar vídeo" onClick={toggle}>
-              <Play fill="currentColor" />
-            </CircleButton>
-          </div>
-        )
-      )}
-      <div className="transport">
-        <input
-          type="range"
-          aria-label="Posición"
-          disabled={!duration}
-          min="0"
-          max={duration || 1}
-          step=".1"
-          value={duration ? time : 0}
-          onChange={(e) => seek(+e.target.value)}
-        />
-        <div>
-          <button
-            aria-label={playing ? "Pausar" : "Reproducir"}
-            onClick={toggle}
-          >
-            {playing ? <Pause /> : <Play />}
-          </button>
-          <button
-            aria-label="Retroceder 10 segundos"
-            onClick={() => seek(time - 10)}
-          >
-            <RotateCcw />
-          </button>
-          <button
-            aria-label="Avanzar 10 segundos"
-            onClick={() => seek(time + 10)}
-          >
-            <RotateCw />
-          </button>
-          <span>
-            {clock(time)} / {duration ? clock(duration) : "--:--"}
-          </span>
-          <button
-            aria-label={volume ? "Silenciar" : "Activar sonido"}
-            onClick={() => {
-              const v = ref.current;
-              if (!v.volume) v.volume = 1;
-              v.muted = !!volume;
-            }}
-          >
-            {volume ? <Volume2 /> : <VolumeX />}
-          </button>
-          <input
-            type="range"
-            aria-label="Volumen"
-            min="0"
-            max="1"
-            step=".01"
-            value={volume}
-            onChange={(e) => changeVolume(+e.target.value)}
-          />
-          <button aria-label="Pantalla completa" onClick={fullscreen}>
-            {full ? <Minimize /> : <Maximize />}
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function OwnSource({ mediaKey }) {
-  const [file, setFile] = useState(null);
-  const [url, setUrl] = useState(media[mediaKey] || "");
-  const [invalid, setInvalid] = useState(false);
-  useEffect(() => {
-    if (!file) return;
-    const blob = URL.createObjectURL(file);
-    setUrl(blob);
-    return () => URL.revokeObjectURL(blob);
-  }, [file]);
-  return (
-    <>
-      {url ? (
-        <Video
-          key={url}
-          source={url}
-          storageKey={
-            "progress:" +
-            mediaKey +
-            ":" +
-            (file ? file.name + file.size : "direct")
-          }
-        />
-      ) : (
-        <div className="emptyDF">
-          <Film size={34} />
-          <b>Reproductor DelFilms</b>
-          <p>
-            Abre un archivo de tu dispositivo o pega un enlace directo MP4, WebM
-            o HLS.
-          </p>
-        </div>
-      )}
-      <div className="sourcesDF">
-        <label className="action">
-          <FolderOpen size={17} />
-          Abrir archivo
-          <input
-            className="sr-only"
-            type="file"
-            accept="video/*"
-            onChange={(e) => {
-              if (e.target.files[0]) {
-                setFile(e.target.files[0]);
-                setInvalid(false);
-              }
-              e.target.value = "";
-            }}
-          />
-        </label>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            const src = e.currentTarget.elements.url.value.trim();
-            if (!/^https?:\/\//i.test(src)) return setInvalid(true);
-            setInvalid(false);
-            setFile(null);
-            setUrl(src);
-          }}
-        >
-          <input
-            name="url"
-            type="url"
-            required
-            aria-label="Enlace de vídeo"
-            placeholder="https://…/video.mp4"
-          />
-          <button className="action">Cargar</button>
-        </form>
-      </div>
-      {invalid && <p role="alert">Introduce una URL HTTP o HTTPS.</p>}
-    </>
-  );
-}
+const unsandboxedHosts = new Set(["VidSrc.cc", "VidSrc.sh", "VidSrc.to"]);
 
 export default function Player({
   mediaKey,
+  title,
+  art,
   servers,
   children,
   reload = 0,
-  onHostChange,
   defer = false,
   preview,
 }) {
-  const [choice, setChoice] = useState("");
+  const [choice, setChoice] = useState(null);
   const [started, setStarted] = useState(!defer);
-  const host = choice || (servers.frameXTV ? "frameXTV" : "VidSrc.tw");
+  const options = Object.keys(servers);
+  const requested = new URLSearchParams(location.search).get("host");
+  const host = choice ?? (options.includes(requested) ? requested : options[0]);
+  const screen = useRef(null);
+  useEffect(() => {
+    if (!started) return;
+    const frame = screen.current?.querySelector("iframe");
+    function remember() {
+      const active = document.activeElement;
+      if (active?.tagName === "IFRAME" && screen.current?.contains(active)) {
+        updateHistory(mediaKey, { title: title || mediaKey, art, host });
+      }
+    }
+    if (frame && frame === document.activeElement) remember();
+    let timer;
+    const checkFocus = () => { timer = setTimeout(remember, 0); };
+    window.addEventListener("blur", checkFocus);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("blur", checkFocus);
+    };
+  }, [started, host, mediaKey, title, art]);
+
   return (
-    <div className="screenDF">
+    <div className="screenDF" ref={screen}>
       <div className="switches">
         <Select
           ariaLabel="Servidor"
-          options={[
-            ...(servers.frameXTV ? ["frameXTV"] : []),
-            "VidSrc.tw",
-            "DelFilms",
-            ...Object.keys(servers).filter(
-              (name) => name !== "VidSrc.tw" && name !== "frameXTV",
-            ),
-          ]}
+          options={options}
           value={host}
-          onChange={(value) => {
-            setChoice(value);
-            onHostChange?.(value);
-          }}
+          onChange={setChoice}
         />
         {children}
       </div>
-      {host === "DelFilms" ? (
-        <OwnSource key={mediaKey} mediaKey={mediaKey} />
-      ) : !started ? (
+      {started && <AdBlockNotice />}
+      {!started ? (
         <button
           className="episodePreview"
           type="button"
@@ -343,20 +83,58 @@ export default function Player({
   );
 }
 
+function AdBlockNotice() {
+  const [dismissed, setDismissed] = useState(() => {
+    try {
+      return sessionStorage.getItem("df:adNotice") === "hidden";
+    } catch {
+      return false;
+    }
+  });
+
+  function dismiss() {
+    setDismissed(true);
+    try {
+      sessionStorage.setItem("df:adNotice", "hidden");
+    } catch {
+      // El aviso también se puede cerrar con el almacenamiento desactivado.
+    }
+  }
+
+  if (dismissed) return null;
+  return (
+    <aside className="adBlockNotice">
+      <ShieldCheck size={20} aria-hidden="true" />
+      <p>
+        Este servidor puede mostrar anuncios. Te recomendamos instalar un{" "}
+        <strong>bloqueador de anuncios</strong> desde la tienda oficial de tu navegador.
+      </p>
+      <button type="button" onClick={dismiss} aria-label="Cerrar recomendación">
+        <X size={18} />
+      </button>
+    </aside>
+  );
+}
+
 function EmbedFrame({ host, src, reload }) {
-  const [protectedMode, setProtectedMode] = useState(true);
-  // VidSrc.tw rechaza cualquier sandbox. Nunca quitarlo automáticamente.
-  if (protectedMode && host === "VidSrc.tw") {
+  const [protectedMode, setProtectedMode] = useState(() => !unsandboxedHosts.has(host));
+  const [tryProtected, setTryProtected] = useState(false);
+  if (protectedMode && (host === "VidSrc.tw" || (host === "frameXTV" && !tryProtected))) {
     return (
       <div className="embedWarning">
-        <strong>VidSrc.tw requiere desactivar el bloqueo</strong>
+        <strong>{host} puede rechazar el modo protegido</strong>
         <p>
-          Prueba otro servidor o permite que este abra ventanas y redirija la
-          página.
+          Sin protección, el servidor puede abrir pestañas y redirigir la página.
+          También puedes elegir otro servidor arriba.
         </p>
         <button type="button" onClick={() => setProtectedMode(false)}>
-          Cargar sin bloqueo
+          Cargar sin protección
         </button>
+        {host === "frameXTV" && (
+          <button type="button" onClick={() => setTryProtected(true)}>
+            Probar con protección
+          </button>
+        )}
       </div>
     );
   }
@@ -381,7 +159,7 @@ function EmbedFrame({ host, src, reload }) {
         </button>
         <small>
           {protectedMode
-            ? "Si no carga, prueba otro servidor."
+            ? "Si aparece «iframe sandbox», cambia de servidor o desactiva el bloqueo para recargar sin protección."
             : "Este servidor puede abrir pestañas y redirigir la página."}
         </small>
       </div>

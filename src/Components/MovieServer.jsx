@@ -29,7 +29,6 @@ function Screening({ id }) {
     saved("movieFavorite").includes(+id),
   );
   const [reload, setReload] = useState(0);
-  const [host, setHost] = useState("VidSrc.tw");
   useEffect(() => {
     const controller = new AbortController();
     getTitle("movie/" + id, controller.signal, true)
@@ -62,6 +61,7 @@ function Screening({ id }) {
     "VidLink Pro": "https://vidlink.pro/movie/" + id,
     "VidSrc.cc": "https://vidsrc.cc/v2/embed/movie/" + id,
     Embed: "https://embed.su/embed/movie/" + id,
+    "VidSrc.sh": "https://vidsrc.sh/embed/movie/" + id,
     "VidSrc.to": "https://vidsrc.to/embed/movie/" + id,
     "VidSrc.icu": "https://vidsrc.icu/embed/movie/" + id,
   };
@@ -91,21 +91,20 @@ function Screening({ id }) {
         <div className="watchColumn">
           <Player
             mediaKey={"movie/" + id}
+            title={movie?.title}
+            art={art}
             servers={servers}
             reload={reload}
-            onHostChange={setHost}
           >
-            {host !== "DelFilms" && (
-              <button
-                className="watchControl"
-                aria-label="Recargar reproductor"
-                title="Recargar reproductor"
-                onClick={() => setReload((n) => n + 1)}
-              >
-                <RotateCw size={17} />
-                <span>Recargar</span>
-              </button>
-            )}
+            <button
+              className="watchControl"
+              aria-label="Recargar reproductor"
+              title="Recargar reproductor"
+              onClick={() => setReload((n) => n + 1)}
+            >
+              <RotateCw size={17} />
+              <span>Recargar</span>
+            </button>
             <button
               className="watchControl cinemaSwitch"
               aria-pressed={cinema}

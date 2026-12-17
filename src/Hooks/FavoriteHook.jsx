@@ -18,7 +18,9 @@ export default function FavoriteHook({arrayLocalStorage}) {
   const handleFetching = async (movie) => {
     const URL = `https://api.themoviedb.org/3/movie/${movie}`;
     try {
+      if (!API_TOKEN) return;
       const respuesta = await fetch(URL, opciones);
+      if (!respuesta.ok) return;
       const data = await respuesta.json();
       setFetching((prev) => {
         if (!prev.find((item) => item.id === data.id)) {

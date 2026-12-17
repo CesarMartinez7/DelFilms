@@ -1,0 +1,167 @@
+.libraryDF {
+  padding: 15px 0 65px;
+}
+.collectionHero,
+.collectionWait {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(270px, 23vw, 385px);
+  margin-bottom: 30px;
+  border-radius: 22px;
+  background-color: #151515;
+}
+.collectionHero {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ffffff10;
+}
+.collectionImage,
+.collectionHero:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.collectionImage {
+  width: 78%;
+  left: auto;
+  object-position: center 34%;
+}
+.collectionHero:after {
+  content: "";
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #121212 22%, #121212ae 43%, transparent 80%),
+    linear-gradient(0deg, #0009, transparent 55%);
+}
+.collectionCopy {
+  padding: 34px 5%;
+  width: min(60%, 550px);
+}
+.collectionCopy h1 {
+  font-size: clamp(44px, 5vw, 86px);
+  line-height: 1.06;
+  font-weight: 780;
+  letter-spacing: -0.065em;
+}
+.collectionCopy p {
+  margin: 12px 0 24px;
+  color: #ddd;
+  font-size: 16px;
+  max-width: 37ch;
+}
+.collectionCopy p span {
+  margin-inline: 7px;
+  color: #ff555c;
+}
+.collectionCaption,
+.collectionTools,
+.collectionTools > button,
+.emptyCollection,
+.emptyCollection div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.collectionCaption {
+  position: absolute;
+  bottom: 20px;
+  right: 25px;
+  max-width: 45%;
+  font-size: 14px;
+  font-weight: 550;
+  text-shadow: 0 1px 6px black;
+}
+.collectionCaption a {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.collectionCaption button {
+  padding: 9px;
+  border: 1px solid #ffffff50;
+  border-radius: 50%;
+  background: #0005;
+}
+.collectionTools,
+.emptyCollection {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 27px;
+}
+.collectionTools > button {
+  font-size: 13px;
+  color: #bbb;
+  padding: 9px 0;
+}
+.collectionTools > button:hover {
+  color: #ff6569;
+}
+.savedEntry {
+  min-width: 0;
+  padding-bottom: 15px;
+}
+.savedEntry .fuse-button {
+  width: 100%;
+}
+.missingEntry {
+  display: grid;
+  place-content: center;
+  aspect-ratio: 3/4;
+  background: #141414;
+  border-radius: 18px;
+  text-align: center;
+  color: #aaa;
+}
+.emptyCollection div a {
+  padding: 11px 17px;
+  border-radius: 12px;
+  background: #ffffff0d;
+}
+@media (max-width: 760px) {
+  .libraryDF {
+    padding-top: 8px;
+  }
+  .collectionHero {
+    align-items: end;
+    min-height: 360px;
+    margin-bottom: 22px;
+  }
+  .collectionImage {
+    width: 100%;
+    height: 74%;
+  }
+  .collectionHero:after {
+    background: linear-gradient(transparent 18%, #121212ae 48%, #121212 74%);
+  }
+  .collectionCopy {
+    padding: 22px;
+    width: 100%;
+  }
+  .collectionCopy p {
+    margin: 7px 0 15px;
+    font-size: 14px;
+  }
+  .collectionCaption {
+    top: 13px;
+    right: 13px;
+    bottom: auto;
+    max-width: 90%;
+    flex-direction: row-reverse;
+  }
+  .collectionCaption a {
+    display: none;
+  }
+  .collectionTools > button span {
+    display: none;
+  }
+  .collectionTools > button {
+    padding: 8px;
+  }
+  .collectionTools {
+    gap: 4px;
+  }
+}

@@ -1,139 +1,186 @@
-import { Icon } from "@iconify/react";
-import { useState, useContext, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { AppThemeContext } from "../App";
-import NavbarQueryFetch from "./NavbarQueryFetch";
+import StarBorder from "../reactbits/StarBorder";
+import ShinyText from "../reactbits/ShinyText";
 
+import { NavLink, Link, useLocation, useNavigate } from "react-router-dom";
+import { Search, X, ArrowRight, Bookmark } from "lucide-react";
+import { useEffect, useState } from "react";
+import useTmdbResults from "../Hooks/useTmdbResults";
 
-const API_TOKEN = import.meta.env.VITE_API_TOKEN;
-
-function Navbar() {
-  const inputRef = useRef(null);
-  const navigate = useNavigate();
-  const { querySearch, setQuerySearch } = useContext(AppThemeContext);
-  const [data, setData] = useState([]);
-  const [movie, setMovie] = useState("");
-
-  const opciones = {
-    method: "GET",
-    headers: {
-      accept: "application/json",
-      Authorization: `Bearer ${API_TOKEN}`,
-    },
-    mode: "cors",
-  };
-
-  const URL = `https://api.themoviedb.org/3/search/movie?query=${movie}`;
-
-  useEffect(() => {
-    fetch(URL, opciones)
-      .then((response) => response.json())
-      .then((data) => setData(data.results));
-  }, [movie, querySearch, URL]);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const MOVIEQUERY = e.target.elements.movienav.value;
-    localStorage.setItem("movie_query", MOVIEQUERY);
-    setQuerySearch(localStorage.getItem("movie_query"));
-    navigate("/search");
-  };
-
+export function Logo() {
   return (
-    <div className="navbar rounded-2xl back shadow-lg p-0.5 z-[999] sticky top-3">
-      <div className="navbar-start">
-        <div className="dropdown">
-          <div tabIndex={0} role="button" className="btn btn-ghost btn-circle">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h16M4 18h7"
-              />
-            </svg>
-          </div>
-          <ul
-            tabIndex={0}
-            className="menu dropdown-content  z-[1] mt-4 w-52 p-2 shadow back rounded-md"
-          >
-            <li>
-              <a href="/">Inicio</a>
-            </li>
-            <li>
-              <Link to={"series"} />
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="navbar-center">
-        <a
-          className=" md:flex font-semibold text-transparent bg-gradient-to-br from-white to-gray-950 bg-clip-text"
-          href="/"
-        >
-          {"delfilms "}
-        </a>
-      </div>
-      <div className="navbar-end alto">
-        <button
-          className="dropdown dropdown-bottom dropdown-end alto"
-          title="Buscar tu película favorita"
-          onClick={() => inputRef.current.focus()}
-        >
-          <div
-            tabIndex={0}
-            role="button"
-            className="m-1 btn btn-ghost btn-circle"
-          >
-            <Icon icon="tabler:search" width="22" height="22" />
-          </div>
-          <ul
-            tabIndex={0}
-            className="dropdown-content menu  back w-auto p-2  bg-red-700 shadow rounded-lg  max-h-[90vh] overflow-hidden z-[999] "
-          >
-            <li>
-              <form onSubmit={handleSubmit} className="alto">
-                <input
-                  ref={inputRef}
-                  autoComplete="true"
-                  name="movienav"
-                  type="text"
-                  onChange={(e) => {
-                    setTimeout(() => {
-                      setMovie(e.target.value);
-                    }, 3000);
-                  }}
-                  placeholder="Star Wars, Avengers..."
-                  className={
-                    "back p-1 px-3 rounded-lg ring-none outline-none focus:ring-0 w-72 min-w-60 max-w-52"
-                  }
-                />
-              </form>
-            </li>
-            {data.map((movie, index) => (
-              <NavbarQueryFetch movie={movie} index={index} key={movie} />
-            ))}
-          </ul>
-        </button>
-
-        <a className="btn btn-ghost btn-circle" href="/favorite">
-          <div className="indicator">
-            <Icon icon="iconoir:bookmark" width="20" height="20" />
-            <span className="relative flex h-3 w-3">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-gray-500 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-3 w-3 bg-gray-500"></span>
-            </span>
-          </div>
-        </a>
-      </div>
-    </div>
+    <Link to="/" className="wordmark">
+      <ShinyText
+        text="DELFILMS"
+        color="#bdbdbd"
+        shineColor="#ffffff"
+        speed={3}
+        delay={5}
+      />
+    </Link>
   );
 }
 
-export default Navbar;
+export function Finder({ initial = "", close, focus = false }) {
+  const [text, setText] = useState(initial);
+  const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const query = text.trim();
+  const [results, error] = useTmdbResults(
+    open && query
+      ? "search/multi?language=es-CO&query=" + encodeURIComponent(query)
+      : "",
+    280,
+  );
+  function submit(event) {
+    event.preventDefault();
+    if (!query) return;
+    navigate("/search?q=" + encodeURIComponent(query));
+    setOpen(false);
+    close?.();
+  }
+  return (
+    <form
+      className="finder"
+      onSubmit={submit}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+          close?.();
+        }
+      }}
+    >
+      <Search size={21} />
+      <input
+        autoFocus={focus}
+        aria-label="Buscar películas y series"
+        placeholder="Buscar películas y series…"
+        value={text}
+        onFocus={() => setOpen(true)}
+        onChange={(e) => {
+          setText(e.target.value);
+          setOpen(true);
+        }}
+      />
+      <StarBorder
+        className="go"
+        type="submit"
+        aria-label="Buscar"
+        color="#fff"
+        backgroundColor="#252525"
+      >
+        <ArrowRight size={19} />
+      </StarBorder>
+      {open && query && (error || results.length > 0) && (
+        <div className="suggest">
+          {error ||
+            results.slice(0, 4).map((item) => (
+              <Link
+                onClick={() => {
+                  setOpen(false);
+                  close?.();
+                }}
+                key={item.media_type + item.id}
+                to={
+                  item.media_type === "tv"
+                    ? "/series/" + item.id
+                    : "/movie/" + item.id
+                }
+              >
+                {item.title || item.name}{" "}
+                <small>
+                  {item.media_type === "tv" ? "Serie" : "Película"} ·
+                  {(item.release_date || item.first_air_date)?.slice(0, 4)}
+                </small>
+              </Link>
+            ))}
+        </div>
+      )}
+    </form>
+  );
+}
+
+export default function Navbar() {
+  const { pathname, search } = useLocation();
+  const [open, toggle] = useState(false);
+  const [scroll, setScroll] = useState(false);
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    toggle(false);
+  }, [pathname, search]);
+  useEffect(() => {
+    const update = () => setScroll(window.scrollY > 35);
+    update();
+    window.addEventListener("scroll", update);
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  if (pathname.startsWith("/movie/servers/")) return null;
+  const selected = new URLSearchParams(search).get("type");
+  const current =
+    pathname === "/search" || pathname === "/series"
+      ? selected || (pathname === "/series" ? "tv" : "all")
+      : pathname.startsWith("/movie/")
+        ? "movie"
+        : pathname.startsWith("/series/")
+          ? "tv"
+          : pathname === "/" || pathname === "/main"
+            ? "home"
+            : "";
+  const home =
+    pathname === "/" || pathname === "/main" || /^\/movie\/\d+$/.test(pathname);
+  return (
+    <header
+      className={"cinemaNav " + (home ? "over " : "") + (scroll ? "solid" : "")}
+      onKeyDown={(e) => {
+        if (e.key === "Escape") toggle(false);
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) toggle(false);
+      }}
+    >
+      <div className="wrap cinemaBar">
+        <Logo />
+        <nav>
+          {[
+            ["/", "Inicio", "home"],
+            ["/search?type=movie", "Películas", "movie"],
+            ["/series", "Series", "tv"],
+          ].map(([path, label, key]) => (
+            <Link
+              key={path}
+              className={key === current ? "active" : ""}
+              aria-current={key === current ? "page" : undefined}
+              to={path}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        <div className="tools">
+          <button
+            aria-label="Abrir búsqueda"
+            aria-expanded={open}
+            onClick={() => toggle(!open)}
+          >
+            {open ? <X /> : <Search size={22} />}
+          </button>
+          <NavLink to="/favorite" aria-label="Mi lista">
+            <Bookmark size={19} />
+            Mi lista
+          </NavLink>
+        </div>
+        {open && (
+          <div className="popup">
+            <Finder
+              focus
+
+              close={() => toggle(false)}
+            />
+          </div>
+        )}
+      </div>
+    </header>
+  );
+}

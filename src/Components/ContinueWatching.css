@@ -1,0 +1,42 @@
+.resumeRail {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding: 14px 0;
+}
+.resumeRail article {
+  position: relative;
+  flex: 0 0 clamp(220px, 23vw, 310px);
+  scroll-snap-align: start;
+}
+.resumeRail a { display: block; color: white; text-decoration: none; }
+.resumeArt {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #222;
+}
+.resumeArt img { width: 100%; height: 100%; object-fit: cover; opacity: .78; }
+.resumeRail a:hover img { opacity: 1; }
+.resumeArt svg { position: absolute; bottom: 16px; left: 14px; filter: drop-shadow(0 1px 4px #000); }
+.resumeArt progress { position: absolute; inset: auto 0 0; width: 100%; height: 5px; accent-color: white; }
+.resumeRail strong { display: block; margin: 9px 0 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.resumeRail small { color: #bbb; }
+.resumeRail button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #000a;
+  color: white;
+  cursor: pointer;
+}
+.resumeRail button:hover { background: #111; }

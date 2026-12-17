@@ -1,3 +1,4 @@
+import ContinueWatching from "./ContinueWatching";
 import CircleButton from "./CircleButton";
 import { useSlides, Scene } from "./Slides";
 import PlayButton from "./PlayButton";
@@ -160,6 +161,7 @@ export default function Main() {
     <main>
       <Billboard />
       <div className="wrap homeRows">
+        <ContinueWatching />
         <Trends />
         <GenreRows />
 

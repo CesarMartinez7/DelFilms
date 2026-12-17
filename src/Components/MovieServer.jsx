@@ -2,7 +2,6 @@ import { PanelLoading } from "./LoadingSkeleton";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
-  ArrowLeft,
   ArrowUpRight,
   Bookmark,
   Check,
@@ -13,6 +12,7 @@ import {
 } from "lucide-react";
 import { getTitle, saved } from "./Detail";
 import { Logo } from "./Navbar";
+import BackButton from "./BackButton";
 import { Poster } from "./Data";
 import Player from "./Player";
 import FreeProviders from "./FreeProviders";
@@ -57,6 +57,7 @@ function Screening({ id }) {
     setAdded(!added);
   }
   const servers = {
+    frameXTV: "https://framextv.fun/embed/" + id + "?autoplay=0&muted=0&controls=1&progress=1&color=bdbdbd",
     "VidSrc.tw": "https://vidsrc.tw/embed/movie/" + id,
     "VidLink Pro": "https://vidlink.pro/movie/" + id,
     "VidSrc.cc": "https://vidsrc.cc/v2/embed/movie/" + id,
@@ -82,9 +83,7 @@ function Screening({ id }) {
         />
       )}
       <header className="watchBar">
-        <Link to={detail} className="returnFilm" aria-label="Volver a la ficha">
-          <ArrowLeft size={22} />
-        </Link>
+        <BackButton />
         <h1>{movie?.title || "Reproductor"}</h1>
         <Logo />
       </header>

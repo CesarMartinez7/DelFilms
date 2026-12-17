@@ -1,0 +1,291 @@
+.finderPopup {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: min(100%, 520px);
+  box-shadow: 0 16px 45px #000a;
+  border-radius: 16px;
+}
+.filmFinder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 7px 6px 17px;
+  color: #a9a9a9;
+  background: #171717;
+  border: 1px solid #ffffff21;
+  border-radius: 15px;
+  transition:
+    border-color 0.18s,
+    box-shadow 0.18s;
+  z-index: 5;
+}
+.filmFinder:focus-within {
+  border-color: #ffffff60;
+  box-shadow: 0 0 0 3px #ffffff08;
+}
+.filmFinder input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  height: 38px;
+  padding: 0 3px;
+  background: transparent;
+  outline: none;
+  color: #fafafa;
+  font-size: 15px;
+}
+.filmFinder input::placeholder {
+  color: #a2a2a2;
+}
+.filmFinder:focus-within .finderGlass {
+  color: white;
+}
+.finderSubmit,
+.finderClear {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.finderSubmit {
+  width: 36px;
+  height: 36px;
+  background: #f1f1f1;
+  border-radius: 10px;
+  color: #131313;
+}
+.finderSubmit:hover {
+  background: #fff;
+  color: #000;
+  transform: translateX(1px);
+}
+.finderClear {
+  width: 26px;
+  height: 30px;
+}
+.finderScope {
+  position: relative;
+  padding-left: 6px;
+  flex: none;
+}
+.finderScope:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 20px;
+  width: 1px;
+  background: #ffffff21;
+}
+.finderScope .glide-select__trigger {
+  min-width: 105px;
+  padding-inline: 11px 8px;
+  box-shadow: none;
+  font-weight: 550;
+}
+.finderScope .glide-select__menu {
+  border: 1px solid #ffffff1f;
+  box-shadow: 0 16px 50px #000a;
+}
+.filmMatches {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  width: 100%;
+  max-height: min(425px, 53dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 6px;
+  border-radius: 15px;
+  background: #171717;
+  box-shadow: 0 22px 50px #000b;
+  border: 1px solid #ffffff1c;
+}
+.filmMatches a,
+.finderMore {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  transition: background 0.16s;
+}
+.filmMatches a:is(:hover, [aria-selected="true"]),
+.finderMore:hover {
+  background: #2a2a2a;
+}
+.filmMatches a img {
+  width: 35px;
+  height: 50px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.filmMatches a span {
+  min-width: 0;
+  flex: 1;
+}
+.filmMatches strong {
+  display: block;
+  font-size: 14px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 600;
+  color: #fff;
+}
+.filmMatches small {
+  font-size: 12px;
+}
+.filmMatches p,
+.finderMore {
+  padding: 13px;
+  font-size: 13px;
+}
+.finderMore {
+  width: 100%;
+  color: #eee;
+  justify-content: center;
+  font-weight: 550;
+}
+.filmCatalog.page {
+  padding-top: clamp(17px, 2.4vw, 36px);
+}
+.catalogHead,
+.catalogResults {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.filmCatalog .catalogHead h1 {
+  font-size: clamp(32px, 3vw, 44px);
+}
+.catalogHead .filmFinder {
+  width: min(100%, 540px);
+}
+.catalogGenres,
+.catalogResults {
+  margin: 26px 0 23px;
+}
+.catalogResults {
+  flex-wrap: wrap;
+}
+.filmCatalog .catalogResults h2 {
+  margin: 0;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+.catalogGenres {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #373737 transparent;
+  padding: 3px 0 6px;
+  margin-bottom: 17px;
+}
+.catalogGenres a {
+  flex: none;
+  padding: 8px 15px;
+  color: #c7c7c7;
+  background: #181818;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.catalogGenres a:hover {
+  background: #282828;
+  color: white;
+}
+.catalogGenres a[aria-current] {
+  background: #f5f5f5;
+  color: #131313;
+}
+.catalogGenres a:focus-visible {
+  outline-offset: -3px;
+}
+.catalogEmpty {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 10vh 0;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.catalogEmpty a {
+  font-size: 14px;
+  color: #ccc;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .catalogHead {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .catalogHead .filmFinder {
+    width: 100%;
+  }
+  .catalogGenres,
+  .catalogResults {
+    margin: 17px 0;
+    gap: 8px;
+  }
+  .catalogGenres {
+    scrollbar-width: none;
+    margin-right: -5vw;
+    padding-right: 5vw;
+    margin-bottom: 12px;
+  }
+  .catalogGenres a {
+    padding: 8px 13px;
+  }
+  .catalogResults {
+    gap: 14px;
+  }
+  .filmCatalog .catalogResults h2 {
+    font-size: 18px;
+  }
+  .filmFinder {
+    padding-left: 12px;
+    gap: 5px;
+  }
+  .filmFinder input {
+    font-size: 16px;
+  }
+  .filmFinder input::placeholder {
+    font-size: 14px;
+  }
+  .finderScope .glide-select__trigger {
+    min-width: 0;
+    gap: 5px;
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .finderScope {
+    padding-left: 4px;
+  }
+  .finderClear {
+    width: 22px;
+  }
+  .finderSubmit {
+    width: 33px;
+    height: 34px;
+  }
+  .finderGlass {
+    width: 17px;
+  }
+}
+@media (max-width: 380px) {
+  .filmFinder .finderGlass {
+    display: none;
+  }
+  .cinemaNav .cinemaBar nav {
+    gap: 16px;
+  }
+}

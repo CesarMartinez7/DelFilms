@@ -37,6 +37,18 @@
   height: 10px;
   margin-top: 9px;
 }
+/* Reservar el mismo espacio que el título y el año al volver al carrusel. */
+.ghostRow .ghostTitle {
+  font-size: 15px;
+  height: 1.5em;
+  margin-top: 12px;
+  transform: scaleY(0.6);
+}
+.ghostRow .ghostYear {
+  height: 1.5em;
+  margin-top: 0;
+  transform: scaleY(0.45);
+}
 .ghostHeading {
   height: 25px;
   width: min(62%, 235px);

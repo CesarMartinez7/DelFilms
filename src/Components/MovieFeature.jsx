@@ -12,12 +12,13 @@ import {
   ChevronRight,
 } from "lucide-react";
 import PlayButton from "./PlayButton";
+import ShareButton from "./ShareButton";
 import { Poster } from "./Data";
 import "./MovieFeature.css";
 
 const image = (size, path) => "https://image.tmdb.org/t/p/" + size + path;
 
-export default function MovieFeature({ movie, added, toggle, download }) {
+export default function MovieFeature({ movie, series = false, added, toggle, download, episodes }) {
   const [noLogo, setNoLogo] = useState(false);
   const [video, setVideo] = useState(false);
   const dialog = useRef(null);
@@ -74,10 +75,10 @@ export default function MovieFeature({ movie, added, toggle, download }) {
                 <img
                   src={image("w500", logo.file_path)}
                   onError={() => setNoLogo(true)}
-                  alt={movie.title}
+                  alt={movie.title || movie.name}
                 />
               ) : (
-                movie.title
+                movie.title || movie.name
               )}
             </h1>
             <div className="facts">
@@ -115,7 +116,7 @@ export default function MovieFeature({ movie, added, toggle, download }) {
               )}
             </p>
             <div className="movieActions">
-              <PlayButton id={movie.id} />
+              <PlayButton id={movie.id} series={series} />
               {trailer && (
                 <button
                   className="previewFilm"
@@ -128,6 +129,7 @@ export default function MovieFeature({ movie, added, toggle, download }) {
                   Tráiler
                 </button>
               )}
+              <ShareButton title={movie.title || movie.name} />
               <CircleButton
                 aria-label={added ? "Quitar de mi lista" : "Añadir a mi lista"}
                 onClick={toggle}
@@ -159,6 +161,7 @@ export default function MovieFeature({ movie, added, toggle, download }) {
         </div>
       </section>
       <div className="wrap">
+        {episodes}
         {cast.length > 0 && (
           <section>
             <div className="line">
@@ -213,7 +216,7 @@ export default function MovieFeature({ movie, added, toggle, download }) {
             </button>
           )}
           <div>
-            <h2>{movie.title}</h2>
+            <h2>{movie.title || movie.name}</h2>
             {movie.tagline && <blockquote>{movie.tagline}</blockquote>}
             <dl>
               {[

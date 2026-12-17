@@ -35,6 +35,7 @@ export default function App() {
           <Route path="/main" element={<Home />} />
           <Route path="/search" element={<Catalog />} />
           <Route path="/series" element={<SeriesSearch />} />
+          <Route path="/anime" element={<Catalog />} />
           <Route path="/movie/:id" element={<Movie />} />
           <Route path="/series/:id" element={<Series />} />
           <Route path="/movie/servers/:id" element={<MovieServer />} />

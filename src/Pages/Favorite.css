@@ -59,7 +59,6 @@
 }
 .collectionCaption,
 .collectionTools,
-.collectionTools > button,
 .emptyCollection,
 .emptyCollection div {
   display: flex;
@@ -92,19 +91,14 @@
   flex-wrap: wrap;
   margin-bottom: 27px;
 }
-.collectionTools > button {
-  font-size: 13px;
-  color: #bbb;
-  padding: 9px 0;
-}
-.collectionTools > button:hover {
-  color: #ff6569;
-}
 .savedEntry {
   min-width: 0;
   padding-bottom: 15px;
 }
-.savedEntry .fuse-button {
+.savedEntry .hold-button {
+  margin-top: 12px;
+  padding: 0 4px;
+  font-size: 13px;
   width: 100%;
 }
 .missingEntry {
@@ -154,14 +148,5 @@
   }
   .collectionCaption a {
     display: none;
-  }
-  .collectionTools > button span {
-    display: none;
-  }
-  .collectionTools > button {
-    padding: 8px;
-  }
-  .collectionTools {
-    gap: 4px;
   }
 }

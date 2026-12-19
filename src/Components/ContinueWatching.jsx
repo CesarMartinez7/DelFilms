@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Play, X } from "lucide-react";
+import HoldButton from "../reactbits/HoldButton";
+import { Play } from "lucide-react";
 import { historyItems, updateHistory } from "../watchHistory";
 import fallback from "../assets/noImage.webp";
 import "./ContinueWatching.css";
@@ -35,10 +36,12 @@ export default function ContinueWatching() {
                   {duration ? `Quedan ${Math.ceil((duration - time) / 60)} min` : host}
                 </small>
               </Link>
-              <button type="button" aria-label={"Quitar " + title + " de Continuar viendo"}
-                onClick={() => setItems(updateHistory(mediaKey))}>
-                <X size={17} />
-              </button>
+              <HoldButton
+                ariaLabel={"Eliminar " + title + " de Continuar viendo"}
+                onHold={() => setItems(updateHistory(mediaKey))}
+              >
+                Eliminar · 2 s
+              </HoldButton>
             </article>
           );
         })}

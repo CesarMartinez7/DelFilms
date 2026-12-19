@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Shuffle, Trash2, Plus, Bookmark } from "lucide-react";
-import FuseButton from "../reactbits/FuseButton";
+import HoldButton from "../reactbits/HoldButton";
 import SpecularButton from "../reactbits/SpecularButton";
 import { saved, getTitle } from "../Components/Detail";
 import { Poster, TypeSwitch } from "../Components/Data";
@@ -92,17 +92,12 @@ export default function Favorite() {
     });
     return () => controller.abort();
   }, []);
-  function save({ type, id }, restore) {
+  function remove({ type, id }) {
     const key = type + "Favorite";
-    const data = saved(key).filter((n) => n !== id);
-    if (restore) data.push(id);
-    localStorage.setItem(key, JSON.stringify(data));
-  }
-  function finish({ type, id }) {
+    localStorage.setItem(key, JSON.stringify(saved(key).filter((n) => n !== id)));
     set((current) => current.filter((x) => x.type !== type || x.id !== id));
   }
   function clear() {
-    if (!confirm("¿Vaciar toda tu lista?")) return;
     localStorage.removeItem("movieFavorite");
     localStorage.removeItem("seriesFavorite");
     set([]);
@@ -124,10 +119,9 @@ export default function Favorite() {
         <>
           <div className="collectionTools">
             <TypeSwitch type={filter} onChange={choose} />
-            <button aria-label="Vaciar lista" onClick={clear}>
-              <Trash2 size={16} />
-              <span>Vaciar lista</span>
-            </button>
+            <HoldButton icon={<Trash2 size={16} />} doneLabel="Lista vacía" onHold={clear}>
+              Vaciar toda la lista · 2 s
+            </HoldButton>
           </div>
           {!items.some(visible) && (
             <p className="copy">
@@ -152,21 +146,12 @@ export default function Favorite() {
                     Título no disponible
                   </div>
                 )}
-                <FuseButton
-                  label="Quitar"
-                  doneLabel="Quitado"
-                  undoLabel="Deshacer"
-                  size="md"
-                  radius={13}
-                  undoWindow={4000}
-                  fuse="timer"
-                  commitOn="press"
-                  pauseOnHover
-                  settle="reset"
-                  onCommit={() => save(x, false)}
-                  onUndo={() => save(x, true)}
-                  onFuseEnd={() => finish(x)}
-                />
+                <HoldButton
+                  ariaLabel={`Eliminar ${x.item?.title || x.item?.name || "título"} de Mi lista`}
+                  onHold={() => remove(x)}
+                >
+                  Eliminar · 2 s
+                </HoldButton>
               </div>
             ))}
           </div>

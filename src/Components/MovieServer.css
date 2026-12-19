@@ -45,7 +45,7 @@
 .watchLayout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(295px, 24vw, 390px);
-  align-items: start;
+  align-items: stretch;
   gap: clamp(20px, 2vw, 40px);
 }
 .watchColumn {
@@ -181,7 +181,34 @@
 .cinemaMode .roomLight {
   display: none;
 }
-@media (max-width: 960px) {
+@media (min-width: 1101px) and (height > 520px) {
+  .moviePanel {
+    display: flex;
+    flex-direction: column;
+    container-type: size;
+  }
+  .watchArt {
+    flex: 1;
+    aspect-ratio: auto;
+  }
+  .watchCopy {
+    max-height: 100%;
+    overflow-y: auto;
+  }
+  .watchCopy p {
+    -webkit-line-clamp: 8;
+  }
+  @container (height < 660px) {
+    .watchCopy p {
+      -webkit-line-clamp: 4;
+      margin: 12px 0 16px;
+    }
+    .watchCopy {
+      padding: 16px 18px;
+    }
+  }
+}
+@media (max-width: 1100px), (max-height: 520px) {
   .watchLayout {
     display: block;
   }
@@ -195,6 +222,9 @@
   }
   .watchCopy {
     grid-column-end: -1;
+  }
+  .watchCopy:only-child {
+    grid-column: 1 / -1;
   }
   .watchCopy p {
     -webkit-line-clamp: 3;

@@ -1,18 +1,15 @@
-import CircleButton from "./CircleButton";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { FavouriteIcon, Film01Icon, Share08Icon, Tick02Icon } from "@hugeicons/core-free-icons";
+import GlassIcons from "../reactbits/GlassIcons";
 import { useSlides, Scene } from "./Slides";
 import { useState, useRef } from "react";
 import {
   Star,
-  Plus,
-  Check,
   Download,
-  Clapperboard,
   X,
-  ChevronLeft,
-  ChevronRight,
 } from "lucide-react";
 import PlayButton from "./PlayButton";
-import ShareButton from "./ShareButton";
+import useShare from "./useShare";
 import { Poster } from "./Data";
 import "./MovieFeature.css";
 
@@ -21,8 +18,8 @@ const image = (size, path) => "https://image.tmdb.org/t/p/" + size + path;
 export default function MovieFeature({ movie, series = false, added, toggle, download, episodes }) {
   const [noLogo, setNoLogo] = useState(false);
   const [video, setVideo] = useState(false);
+  const { copied, share } = useShare(movie.title || movie.name);
   const dialog = useRef(null);
-  const castRow = useRef(null);
   const logos = movie.images?.logos || [];
   const logo =
     logos.find((l) => l.iso_639_1 === "es") ||
@@ -44,13 +41,11 @@ export default function MovieFeature({ movie, series = false, added, toggle, dow
     control,
     stopped,
   } = useSlides(frames.length, video);
-  const cast = (movie.credits?.cast || [])
-    .filter((p) => p.profile_path)
-    .slice(0, 16);
-  const directors = movie.credits?.crew
-    ?.filter((c) => c.job === "Director")
-    .map((c) => c.name)
-    .join(", ");
+  const cast = movie.credits?.cast?.slice(0, 5).map((p) => p.name).join(", ");
+  const crewNames = (...jobs) =>
+    [...new Set(movie.credits?.crew?.filter((p) => jobs.includes(p.job))
+      .map((p) => p.name))].slice(0, 3).join(", ");
+  const directors = crewNames("Director");
   const trailer = movie.videos?.results?.find(
     (v) => v.site === "YouTube" && v.type === "Trailer",
   );
@@ -117,25 +112,34 @@ export default function MovieFeature({ movie, series = false, added, toggle, dow
             </p>
             <div className="movieActions">
               <PlayButton id={movie.id} series={series} />
-              {trailer && (
-                <button
-                  className="previewFilm"
-                  onClick={() => {
-                    setVideo(true);
-                    dialog.current.showModal();
-                  }}
-                >
-                  <Clapperboard size={19} />
-                  Tráiler
-                </button>
-              )}
-              <ShareButton title={movie.title || movie.name} />
-              <CircleButton
-                aria-label={added ? "Quitar de mi lista" : "Añadir a mi lista"}
-                onClick={toggle}
-              >
-                {added ? <Check /> : <Plus />}
-              </CircleButton>
+              <GlassIcons
+                size={44}
+                gap={16}
+                iconColor="#ffffff"
+                items={[
+                  trailer && {
+                    icon: <HugeiconsIcon icon={Film01Icon} />,
+                    color: "purple",
+                    label: "Tráiler",
+                    onClick: () => {
+                      setVideo(true);
+                      dialog.current.showModal();
+                    },
+                  },
+                  {
+                    icon: <HugeiconsIcon icon={copied ? Tick02Icon : Share08Icon} />,
+                    color: "blue",
+                    label: copied ? "Copiado" : "Compartir",
+                    onClick: share,
+                  },
+                  {
+                    icon: <HugeiconsIcon icon={added ? Tick02Icon : FavouriteIcon} />,
+                    color: "red",
+                    label: added ? "Quitar de mi lista" : "Añadir a mi lista",
+                    onClick: toggle,
+                  },
+                ].filter(Boolean)}
+              />
             </div>
             {directors && (
               <p className="director">
@@ -162,46 +166,6 @@ export default function MovieFeature({ movie, series = false, added, toggle, dow
       </section>
       <div className="wrap">
         {episodes}
-        {cast.length > 0 && (
-          <section>
-            <div className="line">
-              <h2>Reparto principal</h2>
-              <div className="arrows">
-                {[
-                  [-1, ChevronLeft],
-                  [1, ChevronRight],
-                ].map(([sign, Icon]) => (
-                  <CircleButton
-                    compact
-                    aria-label={
-                      sign === 1 ? "Más actores" : "Actores anteriores"
-                    }
-                    key={sign}
-                    onClick={() =>
-                      castRow.current.scrollBy({
-                        left: sign * castRow.current.clientWidth * 0.8,
-                        behavior: "smooth",
-                      })
-                    }
-                  >
-                    <Icon size={18} />
-                  </CircleButton>
-                ))}
-              </div>
-            </div>
-            <div className="castLine" ref={castRow}>
-              {cast.map((person) => (
-                <article key={person.cast_id || person.id}>
-                  <img src={image("w185", person.profile_path)} alt="" />
-                  <div>
-                    <strong>{person.name}</strong>
-                    <small>{person.character}</small>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        )}
         <section className="creditsDF">
           {movie.poster_path && (
             <button onClick={download} title="Descargar póster">
@@ -220,7 +184,10 @@ export default function MovieFeature({ movie, series = false, added, toggle, dow
             {movie.tagline && <blockquote>{movie.tagline}</blockquote>}
             <dl>
               {[
-                ["Título original", movie.original_title],
+                ["Título original", movie.original_title || movie.original_name],
+                ["Reparto", cast],
+                ["Guion", crewNames("Screenplay", "Writer")],
+                ["Música", crewNames("Original Music Composer")],
                 [
                   "Estreno",
                   movie.release_date &&

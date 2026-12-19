@@ -1,7 +1,7 @@
 import CircleButton from "./CircleButton";
 import PropTypes from "prop-types";
 import { CardsLoading } from "./LoadingSkeleton";
-import RubberSegment from "../reactbits/RubberSegment";
+import JellyRadio from "../reactbits/JellyRadio";
 import FlipCard from "../reactbits/FlipCard";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Star, ChevronRight, ChevronLeft } from "lucide-react";
@@ -160,8 +160,8 @@ Poster.propTypes = {
 
 export function TypeSwitch({ type, onChange }) {
   return (
-    <RubberSegment
-      aria-label="Tipo de contenido"
+    <JellyRadio
+      ariaLabel="Tipo de contenido"
       items={[
         { value: "all", label: "Todo" },
         { value: "movie", label: "Películas" },
@@ -169,20 +169,9 @@ export function TypeSwitch({ type, onChange }) {
       ]}
       value={type}
       onChange={onChange}
-      trackColor="#1c1c1e"
-      thumbColor="#fafafa"
-      textColor="#fafafa"
-      activeTextColor="#18181b"
       size="md"
-      radius={13}
-      inset={4}
-      equalSlots
-      stretch={100}
-      squash={3}
-      speed={1}
-      glide={75}
-      draggable
-      disabled={false}
+      gap={8}
+      radius={18}
     />
   );
 }

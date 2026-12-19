@@ -1,6 +1,11 @@
-import { useParams } from "react-router-dom";
+import { Navigate, useLocation, useParams } from "react-router-dom";
 import Detail from "../Components/Detail";
-export default function Series({ direct }) {
+
+export default function Series() {
   const { id } = useParams();
-  return <Detail key={id + direct} id={id} series direct={direct} />;
+  const { hash, search } = useLocation();
+  if (hash === "#episodios") {
+    return <Navigate replace to={"/series/servers/" + id + search} />;
+  }
+  return <Detail key={id} id={id} series />;
 }

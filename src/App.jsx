@@ -6,6 +6,7 @@ import Footer from "./Components/Footer";
 import Catalog from "./Components/Data";
 import Rutas from "./Routers/Lazy";
 import "./App.css";
+import "./GlassControls.css";
 
 const SeriesServers = lazy(() => import("./Components/SeriesServers"));
 export default function App() {

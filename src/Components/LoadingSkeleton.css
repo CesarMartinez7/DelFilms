@@ -70,8 +70,14 @@
   width: 100%;
   border-radius: 18px;
 }
+:root {
+  --cover-placeholder: radial-gradient(ellipse at 75% 22%, #29292d, #090909 75%);
+}
 .waitFeature {
-  background: radial-gradient(ellipse at 75% 22%, #211a1a, transparent 52%);
+  background: linear-gradient(180deg, #090909a6, transparent 28%),
+    var(--cover-placeholder);
+  background-size: 100% clamp(585px, 47vw, 790px);
+  background-repeat: no-repeat;
 }
 .waitHero {
   min-height: clamp(585px, 47vw, 790px);

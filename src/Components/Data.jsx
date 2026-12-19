@@ -96,7 +96,7 @@ export const Poster = memo(function Poster({ item, type, compact = false }) {
                     to={
                       type === "movie"
                         ? "/movie/servers/" + item.id
-                        : url + "#episodios"
+                        : "/series/servers/" + item.id
                     }
                   >
                     {type === "movie" ? "Reproducir" : "Ver serie"}

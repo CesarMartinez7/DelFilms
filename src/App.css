@@ -721,8 +721,7 @@ small {
     height: 40px;
     width: 40px;
   }
-  .heroLinks .more svg,
-  .heroLinks .specular-button svg {
+  .heroLinks .more svg {
     width: 17px;
   }
   .pager {
@@ -795,28 +794,67 @@ small {
   }
 }
 
-.heroLinks .specular-button {
-  padding: 0 24px;
-  height: 50px;
-  font-size: 16px;
+.playGlass {
+  display: inline-flex;
+  flex: none;
+  transition: transform 180ms ease;
+}
+.playGlass > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 184px;
+  height: 56px;
+  padding: 0 26px;
+  border-radius: 15px;
+  border: 1px solid #ffffffaa;
+  background: linear-gradient(150deg, #fffffff5, #ececf0d9);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 1px #fff, 0 4px 14px #0002;
+  color: #111114;
+  font-size: 17px;
+  font-weight: 650;
   white-space: nowrap;
+}
+.playGlass > button:hover {
+  background-color: white;
+}
+.playGlass:active {
+  transform: scale(.97);
+}
+.playGlass > button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .playGlass { transition: none; }
 }
 .specular-button__label {
   gap: 8px;
 }
-.shelf .fuse-button {
-  display: flex;
-  margin-top: 12px;
-  max-width: 100%;
+@media (max-width: 480px) {
+  .jelly-radio {
+    --jr-pad-x: 0px;
+    --jr-px: 10px;
+  }
 }
 @media (max-width: 760px) {
-  .heroLinks .specular-button {
-    padding: 0 10px;
-    height: 42px;
-    font-size: 13px;
+  .playGlass > button {
+    min-width: 0;
+    height: 46px;
+    padding: 0 14px;
+    gap: 6px;
+    font-size: 14px;
   }
-  .heroLinks .specular-button__label {
-    gap: 5px;
+  .movieActions .playGlass {
+    flex: 1 0 auto;
+  }
+  .movieActions .playGlass > button {
+    width: 100%;
+  }
+  .heroLinks {
+    flex-wrap: wrap;
   }
 }
 

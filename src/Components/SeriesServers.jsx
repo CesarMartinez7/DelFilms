@@ -1,4 +1,5 @@
-import Series from "../Pages/Series";
+import MovieServer from "./MovieServer";
+
 export default function SeriesServers() {
-  return <Series direct />;
+  return <MovieServer series />;
 }

@@ -62,7 +62,7 @@ export function PanelLoading() {
 
 export default function LoadingSkeleton() {
   const { pathname } = useLocation();
-  if (pathname.startsWith("/movie/servers/"))
+  if (/^\/(movie|series)\/servers\//.test(pathname))
     return (
       <main className="waitScreen">
         <div className="ghost ghostHeading" />
@@ -72,20 +72,8 @@ export default function LoadingSkeleton() {
         </div>
       </main>
     );
-  if (/^\/series\/(?:servers\/)?\d+/.test(pathname))
-    return (
-      <main className="wrap page">
-        <div className="detail">
-          <div className="ghost ghostPoster" />
-          <div>
-            <div className="ghost ghostHeading" />
-            <Lines count={4} />
-            <div className="ghost ghostButton" />
-          </div>
-        </div>
-      </main>
-    );
   if (
+    /^\/series\/\d+/.test(pathname) ||
     pathname.startsWith("/movie/") ||
     pathname === "/" ||
     pathname === "/main"

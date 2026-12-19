@@ -1,3 +1,17 @@
+.finderBackdrop {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  background: linear-gradient(to left, #030305ed, #030305bd 30%, #03030555 66%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+.finderBackdrop[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .finderPopup {
   position: absolute;
   right: 0;

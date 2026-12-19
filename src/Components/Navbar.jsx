@@ -36,11 +36,11 @@ export default function Navbar() {
     window.addEventListener("scroll", update);
     return () => window.removeEventListener("scroll", update);
   }, []);
-  if (pathname.startsWith("/movie/servers/")) return null;
+  if (/^\/(movie|series)\/servers\//.test(pathname)) return null;
   const scope = catalogType(pathname, search);
   const current = pathname === "/" || pathname === "/main" ? "home" : scope;
   const home =
-    pathname === "/" || pathname === "/main" || /^\/movie\/\d+$/.test(pathname);
+    pathname === "/" || pathname === "/main" || /^\/(movie|series)\/\d+$/.test(pathname);
   return (
     <header
       className={"cinemaNav " + (home ? "over " : "") + (scroll ? "solid" : "")}
@@ -51,6 +51,13 @@ export default function Navbar() {
         if (!e.currentTarget.contains(e.relatedTarget)) toggle(false);
       }}
     >
+      <div
+        className="finderBackdrop"
+        data-open={open}
+        aria-hidden="true"
+        onMouseDown={(event) => event.preventDefault()}
+        onClick={() => toggle(false)}
+      />
       <div className="wrap cinemaBar">
         <div className="navBrand">
           {current !== "home" && <BackButton />}
@@ -75,7 +82,7 @@ export default function Navbar() {
         </nav>
         <div className="tools">
           <button
-            aria-label="Abrir búsqueda"
+            aria-label={open ? "Cerrar búsqueda" : "Abrir búsqueda"}
             aria-expanded={open}
             onClick={() => {
               const field = document.getElementById("catalog-search");
